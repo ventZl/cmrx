@@ -59,7 +59,13 @@ function(add_application NAME)
     endif()
 
     add_library(${NAME} STATIC EXCLUDE_FROM_ALL ${ARGN})
+    target_link_options(${NAME} INTERFACE "LINKER:-u,${NAME}_instance")
     set_property(TARGET ${NAME} PROPERTY CMRX_IS_APPLICATION 1)
     target_compile_definitions(${NAME} PRIVATE -D APPLICATION_NAME=${NAME})
     target_link_libraries(${NAME} stdlib)
+    add_custom_command(TARGET ${NAME} POST_BUILD
+        COMMAND ${CMRX_ROOT_DIR}/ld/checkapp.sh
+        ${CMAKE_CURRENT_BINARY_DIR}/$<TARGET_FILE_NAME:${NAME}>
+        ${NAME}_instance
+        COMMENT "Checking application soundness")
 endfunction()
