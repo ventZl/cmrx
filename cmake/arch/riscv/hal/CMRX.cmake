@@ -59,6 +59,7 @@ function(add_application NAME)
     endif()
 
     add_library(${NAME} STATIC EXCLUDE_FROM_ALL ${ARGN})
+    target_link_options(${NAME} INTERFACE "LINKER:-u,${NAME}_instance")
     set_property(TARGET ${NAME} PROPERTY CMRX_IS_APPLICATION 1)
     target_compile_definitions(${NAME} PRIVATE -D APPLICATION_NAME=${NAME})
     target_link_libraries(${NAME} stdlib)
