@@ -1489,32 +1489,14 @@ itself is still required to populate the table CMRX's process bookkeeping expect
 Adding blinky application to the build
 =======================================
 
-Add the blinky application's directory and link it into the firmware. First, just after the
-line that adds the `pico-sdk-riscv` quirk:
+Add the blinky application's directory just after the line that adds the `pico-sdk-riscv`
+quirk:
 
 ~~~~~~~~~~~~~~~~~~~
 add_subdirectory(src/blinky)
 ~~~~~~~~~~~~~~~~~~~
 
-Then, update the `target_link_libraries` call added earlier to also whole-archive `blinky`:
-
-~~~~~~~~~~~~~~~~~~~
-target_link_libraries(pico-sdk-riscv-example -Wl,--whole-archive cmrx blinky -Wl,--no-whole-archive aux_riscv_pico_timer pico_stdlib hardware_riscv_platform_timer hardware_exception)
-~~~~~~~~~~~~~~~~~~~
-
-**This is not optional either, for the same reason as `cmrx` above.** `target_add_applications()`
-(added next) does a plain, non-whole-archive link, and an application's `OS_thread_create_t`/
-`OS_APPLICATION` bookkeeping structures are only ever referenced by *address range* (via the
-linker-generated `.applications`/`.thread_create` section boundary symbols the kernel walks at
-boot), never by name. With a plain link, nothing forces the linker to pull `blinky`'s object
-file out of its static archive at all - the firmware still builds and links successfully, the
-kernel boots and runs its idle thread forever, but the `blinky` thread was never actually
-included in the binary, so it can never be scheduled and the LED never blinks. This applies to
-any application added this way, not just `blinky`.
-
-Finally, at the very end of `CMakeLists.txt`, add the application to the firmware as normal -
-this is still required so CMRX's own build tooling knows about the application (it does not
-replace the `target_link_libraries` update above, both are needed):
+Then, at the very end of `CMakeLists.txt`, add the application to the firmware:
 
 ~~~~~~~~~~~~~~~~~~~
 target_add_applications(pico-sdk-riscv-example
