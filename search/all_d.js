@@ -41,6 +41,6 @@ var searchData=
   ['is_5fsuspended_38',['is_suspended',['../structArch__State__t.html#acae038fb3118503f8892f30f98662804',1,'Arch_State_t']]],
   ['isr_5fkill_39',['isr_kill',['../group__api__isr.html#gabbc12f9850a82cd7f598e577efbee4bc',1,'isr_kill(Thread_t thread_id, uint32_t signal):&#160;isr.c'],['../group__os__isr.html#gabbc12f9850a82cd7f598e577efbee4bc',1,'isr_kill(Thread_t thread_id, uint32_t signal):&#160;isr.c']]],
   ['isr_5fnotify_5fobject_40',['isr_notify_object',['../group__os__isr.html#ga05d9f276f0bfd526208afa466e89d4b1',1,'isr_notify_object(const void *object):&#160;isr.c'],['../group__api__isr.html#ga05d9f276f0bfd526208afa466e89d4b1',1,'isr_notify_object(const void *object):&#160;isr.c']]],
-  ['issues_41',['issues',['../md_SECURITY.html#autotoc_md42',1,'Handling Security Issues'],['../md_SECURITY.html#autotoc_md39',1,'Reporting Security Issues']]],
+  ['issues_41',['issues',['../md_SECURITY.html#autotoc_md45',1,'Handling Security Issues'],['../md_SECURITY.html#autotoc_md41',1,'Reporting Security Issues']]],
   ['item_5fsize_42',['item_size',['../structQueue.html#af7ce592d2117e17be583562a544e0f6e',1,'Queue']]]
 ];
