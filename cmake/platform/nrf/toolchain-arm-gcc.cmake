@@ -1,5 +1,5 @@
-# Copyright (C) 2021 Eduard Drusa
-# SPDX-License-Identifier: MPL-2.0
+# Copyright (C) 2021 - 2026 Eduard Drusa
+# SPDX-License-Identifier: MIT
 
 if (NOT EXISTS CACHE{GCC_EXE})
 	find_program(GCC_EXE arm-none-eabi-gcc
@@ -70,21 +70,6 @@ set(CMAKE_SYSTEM_PROCESSOR "arm")
 set(CMAKE_CROSSCOMPILING TRUE)
 set(CMAKE_EXECUTABLE_SUFFIX_C ".elf")
 
-if (NOT _NRF_FAMILY OR NOT _NRF_PART)
-	message(FATAL_ERROR "Missing Nordic Semiconductor part identifiers!")
-endif()
-
-if (NOT "${_NRF_FAMILY}" STREQUAL "nrf52")
-	set(TARGET_FLAGS "-mcpu=cortex-m33 -mfpu=fpv4-sp-d16 -mfloat-abi=hard ")
-else()
-	string(SUBSTRING "${_NRF_PART}" 2 8 _NRF_PART_NO)
-	if ("${_NRF_PART_NO}" LESS "52832")
-		set(TARGET_FLAGS "-mcpu=cortex-m4 -mfloat-abi=soft ")
-	else()
-		set(TARGET_FLAGS "-mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard ")
-	endif()
-endif()
-
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${TARGET_FLAGS}")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wpedantic -fdata-sections -ffunction-sections")
 if(CMAKE_BUILD_TYPE MATCHES Debug)
@@ -94,7 +79,7 @@ if(CMAKE_BUILD_TYPE MATCHES Release)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Os -g0")
 endif()
 
-set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} --specs=nosys.specs")
+set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} --specs=nano.specs")
 set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} -Wl,--gc-sections")
 set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} -Wl,--start-group -lc -lm -Wl,--end-group")
 set(CMAKE_C_LINK_FLAGS "${CMAKE_C_LINK_FLAGS} -Wl,--print-memory-usage")
