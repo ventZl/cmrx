@@ -90,4 +90,7 @@ set_property(TARGET cmsis_headers
     PROPERTY
     INTERFACE_INCLUDE_DIRECTORIES ${INCLUDE_DIRS} ${CMAKE_BINARY_DIR})
 
+add_library(cmsis_core OBJECT ${CMSIS_SRCS})
+target_link_libraries(cmsis_core PUBLIC cmsis_headers)
+
 
