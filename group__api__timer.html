@@ -106,6 +106,7 @@ $(document).ready(function(){initNavTree('group__api__timer.html',''); initResiz
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>API to interrupt, or periodically schedule execution of a thread. </p>
+<p><code>#include &lt;<a class="el" href="include_2cmrx_2ipc_2timer_8h_source.html">cmrx/ipc/timer.h</a>&gt;</code></p>
 <p>Kernel API provides two kinds of interruptions: one-time and periodic. one-time interruption is always synchronous - the thread won't be given control until delay elapses. Kernel is free to schedule any other thread in this time if delay is long enough.</p>
 <p>Periodic delays are always asynchronous - the thread won't be stopped after the delay is scheduled. Once the delay elapses, kernel will deliver a signal to the requesting thread. If thread has nothing to do until the delay elapses, it may stop itself via calling <a class="el" href="group__api__signal.html#ga0394525b701b25f379ac9869201323d1">kill()</a> using SIG_STOP signal. </p>
 <h2 class="groupheader">Function Documentation</h2>

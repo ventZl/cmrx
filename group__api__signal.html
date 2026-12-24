@@ -106,6 +106,7 @@ $(document).ready(function(){initNavTree('group__api__signal.html',''); initResi
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>API for sending signals and handling incoming signals. </p>
+<p><code>#include &lt;<a class="el" href="include_2cmrx_2ipc_2signal_8h_source.html">cmrx/ipc/signal.h</a>&gt;</code></p>
 <dl class="section warning"><dt>Warning</dt><dd>Not intended for new applications.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This mechanism is deprecated for delivery of user-generated custom signals. As signal delivery is possible inside RPC call, doing so breaches client-server separation. Users needing synchronization mechanism should migrate to <a class="el" href="group__api__notify.html#ga41864194fe48bd76519bcb27efcfb697">notify_object</a> / <a class="el" href="group__api__notify.html#ga8325d2dc00e1c2322bfa684221191452">wait_for_object</a> API instead. This provides synchronous notification delivery. In the future, signals will only be usable for processing of system-defined signals and, such as signals to manage thread execution (stop, continue) and to signal exceptional behavior.</dd></dl>
 <p>Threads can send signals asynchronously to each other. Kernel provides mechanism to register signal handler, which gets executed whenever thread receives a signal. There are two kinds of signals:</p>

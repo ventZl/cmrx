@@ -141,16 +141,19 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga5277508a1a8af954a19bb93f6393dc88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return first set bit in the bitmap.  <br /></td></tr>
 <tr class="separator:ga5277508a1a8af954a19bb93f6393dc88"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga5c060986ac33cb8ec787d7f22c6c05bb" id="r_ga5c060986ac33cb8ec787d7f22c6c05bb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__algo.html#ga5c060986ac33cb8ec787d7f22c6c05bb">BITMAP_COPY</a>(_TARGET,  _SOURCE,  _SIZE)&#160;&#160;&#160;    for (unsigned q = 0; q &lt; _SIZE; ++q) _TARGET[q] = _SOURCE[q];</td></tr>
+<tr class="memdesc:ga5c060986ac33cb8ec787d7f22c6c05bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy bitmap.  <br /></td></tr>
 <tr class="separator:ga5c060986ac33cb8ec787d7f22c6c05bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga14e6b08e76e995feb64d2a52985b2e0c" id="r_ga14e6b08e76e995feb64d2a52985b2e0c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__algo.html#ga14e6b08e76e995feb64d2a52985b2e0c">os_hash_key</a> (uint32_t key)</td></tr>
+<tr class="memdesc:ga14e6b08e76e995feb64d2a52985b2e0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate hash for input key.  <br /></td></tr>
 <tr class="separator:ga14e6b08e76e995feb64d2a52985b2e0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Templates for algorithms to work with some common data types. </p>
-<p>Algorithms implemented here are "templates". They are provided as macros which adapt to underlying types. This means these algorithms can run faster as they are not generic, but it also means that each use will generate its own copy.</p>
+<p><code>#include &lt;<a class="el" href="algo_8h_source.html">cmrx/algo.h</a>&gt;</code></p>
+<p>Templates for algorithms to work with some common data types. Algorithms implemented here are "templates". They are provided as macros which adapt to underlying types. This means these algorithms can run faster as they are not generic, but it also means that each use will generate its own copy.</p>
 <p>Currently algorithms to work with arrays (insert, delete, binary search), hash tables (searching) and bitmaps (set, clear, test, find first) are implemented. Main user of these algorithms is kernel itself yet as they are optimized for embedded they are accessible to userspace programs as well. </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ga14bd4751239fd3e537262529b6c9a023" name="ga14bd4751239fd3e537262529b6c9a023"></a>
@@ -321,7 +324,7 @@ Functions</h2></td></tr>
 <div class="line">...</div>
 <div class="line"> </div>
 <div class="line">unsigned offs = <a class="code hl_define" href="group__api__algo.html#ga71f10dca3dadfa959287b8a52a6d38cb">BINARY_SEARCH</a>(entries, <span class="keywordtype">id</span>, 42, entries_size);</div>
-<div class="ttc" id="agroup__api__algo_html_ga71f10dca3dadfa959287b8a52a6d38cb"><div class="ttname"><a href="group__api__algo.html#ga71f10dca3dadfa959287b8a52a6d38cb">BINARY_SEARCH</a></div><div class="ttdeci">#define BINARY_SEARCH(_ARRAY, _KEY, _VALUE, _SIZE)</div><div class="ttdoc">Binary search algorithm.</div><div class="ttdef"><b>Definition</b> algo.h:55</div></div>
+<div class="ttc" id="agroup__api__algo_html_ga71f10dca3dadfa959287b8a52a6d38cb"><div class="ttname"><a href="group__api__algo.html#ga71f10dca3dadfa959287b8a52a6d38cb">BINARY_SEARCH</a></div><div class="ttdeci">#define BINARY_SEARCH(_ARRAY, _KEY, _VALUE, _SIZE)</div><div class="ttdoc">Binary search algorithm.</div><div class="ttdef"><b>Definition</b> algo.h:60</div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">_ARRAY</td><td>identification of array which is used to search for entry </td></tr>
@@ -411,6 +414,17 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Copy bitmap. </p>
+<p>Copies bitmap contents. Destination bitmap must be at least as large as the source bitmap. Bitmaps should not overlap.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">_TARGET</td><td>destination bitmap </td></tr>
+    <tr><td class="paramname">_SOURCE</td><td>source bitmap </td></tr>
+    <tr><td class="paramname">_SIZE</td><td>bitmap size </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -620,8 +634,8 @@ Functions</h2></td></tr>
 <div class="line">    }\</div>
 <div class="line">    pos;\</div>
 <div class="line">})</div>
-<div class="ttc" id="agroup__api__algo_html_ga14e6b08e76e995feb64d2a52985b2e0c"><div class="ttname"><a href="group__api__algo.html#ga14e6b08e76e995feb64d2a52985b2e0c">os_hash_key</a></div><div class="ttdeci">uint32_t os_hash_key(uint32_t key)</div><div class="ttdef"><b>Definition</b> algo.h:173</div></div>
-<div class="ttc" id="agroup__api__algo_html_ga739ecc114f939e85fadc0a02cb42a93e"><div class="ttname"><a href="group__api__algo.html#ga739ecc114f939e85fadc0a02cb42a93e">HASH_EMPTY</a></div><div class="ttdeci">#define HASH_EMPTY</div><div class="ttdoc">Reserved value denoting that tash table key is empty.</div><div class="ttdef"><b>Definition</b> algo.h:193</div></div>
+<div class="ttc" id="agroup__api__algo_html_ga14e6b08e76e995feb64d2a52985b2e0c"><div class="ttname"><a href="group__api__algo.html#ga14e6b08e76e995feb64d2a52985b2e0c">os_hash_key</a></div><div class="ttdeci">uint32_t os_hash_key(uint32_t key)</div><div class="ttdoc">Generate hash for input key.</div><div class="ttdef"><b>Definition</b> algo.h:197</div></div>
+<div class="ttc" id="agroup__api__algo_html_ga739ecc114f939e85fadc0a02cb42a93e"><div class="ttname"><a href="group__api__algo.html#ga739ecc114f939e85fadc0a02cb42a93e">HASH_EMPTY</a></div><div class="ttdeci">#define HASH_EMPTY</div><div class="ttdoc">Reserved value denoting that tash table key is empty.</div><div class="ttdef"><b>Definition</b> algo.h:217</div></div>
 </div><!-- fragment -->
 <p>Find entry in hash table. </p>
 <p>This is a template for searching hash tables. It either finds the entry if it is present in the table or returns position of an entry that is marked as empty.</p>
@@ -637,7 +651,7 @@ Functions</h2></td></tr>
 <div class="line">Entry_t new_entry = { .id = 42, .data = 0xBABEDEAD };</div>
 <div class="line"><span class="keywordtype">unsigned</span> offs = <a class="code hl_define" href="group__api__algo.html#ga61e1a06991827322d4ecc219444fc821">HASH_SEARCH</a>(hash_table, <span class="keywordtype">id</span>, new_entry.id, ENTRIES_MAX);</div>
 <div class="line">entries[offs] = new_entry;</div>
-<div class="ttc" id="agroup__api__algo_html_ga61e1a06991827322d4ecc219444fc821"><div class="ttname"><a href="group__api__algo.html#ga61e1a06991827322d4ecc219444fc821">HASH_SEARCH</a></div><div class="ttdeci">#define HASH_SEARCH(_HASHTABLE, _KEY, _VALUE, _MAX)</div><div class="ttdoc">Find entry in hash table.</div><div class="ttdef"><b>Definition</b> algo.h:233</div></div>
+<div class="ttc" id="agroup__api__algo_html_ga61e1a06991827322d4ecc219444fc821"><div class="ttname"><a href="group__api__algo.html#ga61e1a06991827322d4ecc219444fc821">HASH_SEARCH</a></div><div class="ttdeci">#define HASH_SEARCH(_HASHTABLE, _KEY, _VALUE, _MAX)</div><div class="ttdoc">Find entry in hash table.</div><div class="ttdef"><b>Definition</b> algo.h:257</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Key must not have a value of <a class="el" href="group__api__algo.html#ga739ecc114f939e85fadc0a02cb42a93e">HASH_EMPTY</a> which is a reserved value used to denote that the slot is empty.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>This algorithm doesn't deal with hash table full status. In general it is recommended to keep hash tables at 50-70% load. If load exceeds these values performance will start dropping yet hash function should still succeed. To avoid infinite cycle when trying to insert new with key not present in hash table while the hash table is full, an external check for hash table load must be performed.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -727,7 +741,7 @@ Functions</h2></td></tr>
 <div class="line">Entry_t new_entry = { .id = 42, .data = 0xBABEDEAD };</div>
 <div class="line"><span class="keywordtype">unsigned</span> offs = <a class="code hl_define" href="group__api__algo.html#ga287aedfab5f0624b50123964a0495747">INSERT_SORT</a>(entries, <span class="keywordtype">id</span>, new_entry.id, entries_size, ENTRIES_MAX);</div>
 <div class="line">entries[offs] = new_entry;</div>
-<div class="ttc" id="agroup__api__algo_html_ga287aedfab5f0624b50123964a0495747"><div class="ttname"><a href="group__api__algo.html#ga287aedfab5f0624b50123964a0495747">INSERT_SORT</a></div><div class="ttdeci">#define INSERT_SORT(_ARRAY, _KEY, _VALUE, _SIZE, _MAX)</div><div class="ttdoc">Allocate space for inserting item into sorted array.</div><div class="ttdef"><b>Definition</b> algo.h:155</div></div>
+<div class="ttc" id="agroup__api__algo_html_ga287aedfab5f0624b50123964a0495747"><div class="ttname"><a href="group__api__algo.html#ga287aedfab5f0624b50123964a0495747">INSERT_SORT</a></div><div class="ttdeci">#define INSERT_SORT(_ARRAY, _KEY, _VALUE, _SIZE, _MAX)</div><div class="ttdoc">Allocate space for inserting item into sorted array.</div><div class="ttdef"><b>Definition</b> algo.h:160</div></div>
 </div><!-- fragment --><p>Note that the algorithm will avoid corrupting memory if there is a request to insert new entry into already-full array but won't return any special return value. It's caller's responsibility to check if array is already full before making the call.</p>
 <p>This algorithm works in a way that if ID of new entry already exists in the array, array content won't be moved around and subsequent write will overwrite the existing entry. If ID doesn't exist, space for it will be allocated by moving items around the array so the array remains sorted after insertion.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -768,6 +782,18 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Generate hash for input key. </p>
+<p>This is a function which generaters 32-bit hash value for integer input. It is based on hash prospector search for optimal fast hashing function.</p>
+<p>Currently there are two implementations of this function provided. The default implementation is slower but provides better value distribution and should generate "better" hashes.</p>
+<p>If <code>CMRX_USE_FAST_HASH</code> configuration option is enabled, alternate faster version of this function is enabled. This version may generate values with less spread which may lead to larger jitter when accessing hash tables due to sorting out collisions and/or requiring larger hash tables.</p>
+<p><code>CMRX_USE_FAST_MATH</code> is <b>off</b> by default. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>32-bit unsigned input value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>32-bit hash of input value </dd></dl>
 
 </div>
 </div>

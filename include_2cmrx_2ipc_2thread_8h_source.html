@@ -102,33 +102,33 @@ $(document).ready(function(){initNavTree('include_2cmrx_2ipc_2thread_8h_source.h
 </div><!--header-->
 <div class="contents">
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;cmrx/api.h&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;arch/sysenter.h&gt;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga24a2718919c2ae4cbca6560ca7ebebc9">get_tid</a>)();</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga3f9aa3e3b18af17647ea2545e8a7cc87">sched_yield</a>)();</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga4a769fc4930db67b88da6abbad4ca2d2">thread_create</a>)(int (*entrypoint)(<span class="keywordtype">void</span> *), <span class="keywordtype">void</span> * data, uint8_t priority);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga4248273472541bcba9429b03d727955e">thread_join</a>)(<span class="keywordtype">int</span> thread);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga42bca223c54b5ae35e2bb03074ea7de0">thread_exit</a>)(<span class="keywordtype">int</span> status);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#gab13bfc45ea05bc055136cae96968ce48">setpriority</a>)(uint8_t priority);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="preprocessor">#ifdef CMRX_VERBOSE_API_NAMES</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#define setpriority CMRX_API(setpriority)</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="preprocessor">#define thread_join CMRX_API(thread_join)</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#define thread_exit CMRX_API(thread_exit)</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#define thread_create CMRX_API(thread_create)</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#define sched_yield CMRX_API(sched_yield)</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="preprocessor">#define get_tid CMRX_API(get_tid)</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;cmrx/api.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;arch/sysenter.h&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga24a2718919c2ae4cbca6560ca7ebebc9">get_tid</a>)();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga3f9aa3e3b18af17647ea2545e8a7cc87">sched_yield</a>)();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga4a769fc4930db67b88da6abbad4ca2d2">thread_create</a>)(int (*entrypoint)(<span class="keywordtype">void</span> *), <span class="keywordtype">void</span> * data, uint8_t priority);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga4248273472541bcba9429b03d727955e">thread_join</a>)(<span class="keywordtype">int</span> thread);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#ga42bca223c54b5ae35e2bb03074ea7de0">thread_exit</a>)(<span class="keywordtype">int</span> status);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><a class="code hl_define" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> <span class="keywordtype">int</span> CMRX_API(<a class="code hl_function" href="group__api__thread.html#gab13bfc45ea05bc055136cae96968ce48">setpriority</a>)(uint8_t priority);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#ifdef CMRX_VERBOSE_API_NAMES</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#define setpriority CMRX_API(setpriority)</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="preprocessor">#define thread_join CMRX_API(thread_join)</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">#define thread_exit CMRX_API(thread_exit)</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#define thread_create CMRX_API(thread_create)</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">#define sched_yield CMRX_API(sched_yield)</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#define get_tid CMRX_API(get_tid)</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
 <div class="ttc" id="agroup__api__thread_html_ga24a2718919c2ae4cbca6560ca7ebebc9"><div class="ttname"><a href="group__api__thread.html#ga24a2718919c2ae4cbca6560ca7ebebc9">get_tid</a></div><div class="ttdeci">__SYSCALL int CMRX_API() get_tid()</div><div class="ttdoc">Return current thread ID.</div><div class="ttdef"><b>Definition</b> thread.c:11</div></div>
 <div class="ttc" id="agroup__api__thread_html_ga3f9aa3e3b18af17647ea2545e8a7cc87"><div class="ttname"><a href="group__api__thread.html#ga3f9aa3e3b18af17647ea2545e8a7cc87">sched_yield</a></div><div class="ttdeci">__SYSCALL int CMRX_API() sched_yield()</div><div class="ttdoc">Give up processor.</div><div class="ttdef"><b>Definition</b> thread.c:6</div></div>
 <div class="ttc" id="agroup__api__thread_html_ga4248273472541bcba9429b03d727955e"><div class="ttname"><a href="group__api__thread.html#ga4248273472541bcba9429b03d727955e">thread_join</a></div><div class="ttdeci">__SYSCALL int CMRX_API() thread_join(int thread)</div><div class="ttdoc">Wait for other thread to finish.</div><div class="ttdef"><b>Definition</b> thread.c:24</div></div>

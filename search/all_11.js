@@ -24,6 +24,6 @@ var searchData=
   ['notify_5fvalue_5fincrement_21',['NOTIFY_VALUE_INCREMENT',['../group__notify__flags.html#gaebed8a40d85632b8e2c6d46af6b72b96',1,'notify.h']]],
   ['notify_5fvalue_5fincrement_5fflag_22',['NOTIFY_VALUE_INCREMENT_FLAG',['../group__notify__flags.html#ggae6d03ea53b22c98f9dd7e3ce829cf389a1b308d43734c61392c1b4e4ac82d6ec3',1,'notify.h']]],
   ['notifyflags_23',['NotifyFlags',['../group__notify__flags.html#gae6d03ea53b22c98f9dd7e3ce829cf389',1,'notify.h']]],
-  ['null_24',['NULL',['../group__api.html#ga070d2ce7b6bb7e5c05602aa8c308d0c4',1,'defines.h']]],
+  ['null_24',['NULL',['../group__api__standard.html#ga070d2ce7b6bb7e5c05602aa8c308d0c4',1,'defines.h']]],
   ['nvic_5fsyscalls_25',['nvic_syscalls',['../group__arch__arm__syscall.html#ga873c7a16056f301fc0c69003f8f7b882',1,'cortex.c']]]
 ];

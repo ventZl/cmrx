@@ -127,17 +127,17 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Security Policy", "md_SECURITY.html", [
-      [ "Supported Versions", "md_SECURITY.html#autotoc_md38", null ],
-      [ "Bug Bounty Program", "md_SECURITY.html#autotoc_md40", null ],
-      [ "Reporting Security Issues", "md_SECURITY.html#autotoc_md41", [
-        [ "case1: Report via Email", "md_SECURITY.html#autotoc_md42", null ],
-        [ "case2: Report via GitHub Private vulnerability reporting", "md_SECURITY.html#autotoc_md44", null ]
+      [ "Supported Versions", "md_SECURITY.html#autotoc_md37", null ],
+      [ "Bug Bounty Program", "md_SECURITY.html#autotoc_md38", null ],
+      [ "Reporting Security Issues", "md_SECURITY.html#autotoc_md39", [
+        [ "case1: Report via Email", "md_SECURITY.html#autotoc_md40", null ],
+        [ "case2: Report via GitHub Private vulnerability reporting", "md_SECURITY.html#autotoc_md41", null ]
       ] ],
-      [ "Handling Security Issues", "md_SECURITY.html#autotoc_md45", null ],
-      [ "Security Best Practices", "md_SECURITY.html#autotoc_md47", null ],
-      [ "Out of Scope", "md_SECURITY.html#autotoc_md48", null ],
-      [ "Responsible Disclosure Guidelines", "md_SECURITY.html#autotoc_md49", null ],
-      [ "Contact", "md_SECURITY.html#autotoc_md50", null ]
+      [ "Handling Security Issues", "md_SECURITY.html#autotoc_md42", null ],
+      [ "Security Best Practices", "md_SECURITY.html#autotoc_md43", null ],
+      [ "Out of Scope", "md_SECURITY.html#autotoc_md44", null ],
+      [ "Responsible Disclosure Guidelines", "md_SECURITY.html#autotoc_md45", null ],
+      [ "Contact", "md_SECURITY.html#autotoc_md46", null ]
     ] ],
     [ "Kernel unit testing", "md_UNIT__TESTING.html", [
       [ "Philosophy", "md_UNIT__TESTING.html#autotoc_md109", null ],
@@ -162,9 +162,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"group__arch__arm__nvic.html#ga1f2b7cd42c4cda96dae3a6bf3a08a53d",
-"group__os__kernel.html#ggab3804a8a4369184ad46dadf8e54957b6a7fa9cec9c302fe0bfbf03b37a6abc480",
-"structComNotification.html#a40cef8ec9f7dfd48bab2151cec815ffd"
+"group__arch__arm__mpu.html#gab890878bd89b57bdee0c7b49604a3e43",
+"group__os__kernel.html#ggab3804a8a4369184ad46dadf8e54957b6a3ed23db49766dcb93d5887f8dc613c4b",
+"structComNotification.html#af7d8d1112414c89f81c99f9b8e658b59"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

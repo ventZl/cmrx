@@ -45,7 +45,7 @@ var searchData=
   ['thread_5fstate_5fstopped_42',['THREAD_STATE_STOPPED',['../group__os__kernel.html#ggab3804a8a4369184ad46dadf8e54957b6a7ea6bd2fc98784fd8806ec9202bf7bdf',1,'runtime.h']]],
   ['thread_5fstate_5fwaiting_43',['THREAD_STATE_WAITING',['../group__os__kernel.html#ggab3804a8a4369184ad46dadf8e54957b6ac754775b8c91b7fa7de29fd8eb731bbf',1,'runtime.h']]],
   ['thread_5fswitch_5fhandler_44',['thread_switch_handler',['../group__arch__linux__impl.html#ga088ad6d4933a22b4b65cea8982274b25',1,'posix.c']]],
-  ['thread_5ft_45',['thread_t',['../group__os__sched.html#gaae12e635a9412afabedb95620d3e2ffe',1,'Thread_t:&#160;sched.c'],['../group__api.html#gaae12e635a9412afabedb95620d3e2ffe',1,'Thread_t:&#160;defines.h']]],
+  ['thread_5ft_45',['thread_t',['../group__os__sched.html#gaae12e635a9412afabedb95620d3e2ffe',1,'Thread_t:&#160;sched.c'],['../group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe',1,'Thread_t:&#160;defines.h']]],
   ['threading_20functions_46',['Threading functions',['../group__api__thread.html',1,'']]],
   ['threadstate_47',['ThreadState',['../group__os__kernel.html#gab3804a8a4369184ad46dadf8e54957b6',1,'runtime.h']]],
   ['time_20options_48',['Build-time options',['../build_system.html#autotoc_md6',1,'']]],

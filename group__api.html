@@ -99,9 +99,7 @@ $(document).ready(function(){initNavTree('group__api.html',''); initResizable();
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Modules</a> &#124;
-<a href="#define-members">Macros</a> &#124;
-<a href="#typedef-members">Typedefs</a>  </div>
+<a href="#groups">Modules</a>  </div>
   <div class="headertitle"><div class="title">Kernel API</div></div>
 </div><!--header-->
 <div class="contents">
@@ -115,7 +113,7 @@ Modules</h2></td></tr>
 <tr class="memdesc:group__api__algo"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templates for algorithms to work with some common data types. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__irq" id="r_group__api__irq"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__irq.html">IRQ management</a></td></tr>
-<tr class="memdesc:group__api__irq"><td class="mdescLeft">&#160;</td><td class="mdescRight">CMRX offers a tiny set of hardware-oriented services that allow manipulating the status of interrupt request lines. <br /></td></tr>
+<tr class="memdesc:group__api__irq"><td class="mdescLeft">&#160;</td><td class="mdescRight">Routines to manipulate state of IRQ lines. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__isr" id="r_group__api__isr"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__isr.html">Interrupt Service Routines</a></td></tr>
 <tr class="memdesc:group__api__isr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kernel services accessible from interrupt service handlers. <br /></td></tr>
@@ -130,7 +128,7 @@ Modules</h2></td></tr>
 <tr class="memdesc:group__api__notify"><td class="mdescLeft">&#160;</td><td class="mdescRight">API for synchronization on shared objects. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__rpc" id="r_group__api__rpc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__rpc.html">Remote Procedure Calls</a></td></tr>
-<tr class="memdesc:group__api__rpc"><td class="mdescLeft">&#160;</td><td class="mdescRight">API to perform calls that execute in foreign process. <br /></td></tr>
+<tr class="memdesc:group__api__rpc"><td class="mdescLeft">&#160;</td><td class="mdescRight">API to create remote procedure call services and to call them. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__shared" id="r_group__api__shared"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__shared.html">Shared memory</a></td></tr>
 <tr class="memdesc:group__api__shared"><td class="mdescLeft">&#160;</td><td class="mdescRight">API to declare memory as shared between two processes. <br /></td></tr>
@@ -142,10 +140,10 @@ Modules</h2></td></tr>
 <tr class="memdesc:group__api__standard"><td class="mdescLeft">&#160;</td><td class="mdescRight">API providing standardized access to various aspects required by userland. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__init" id="r_group__api__init"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html">Static initialization</a></td></tr>
-<tr class="memdesc:group__api__init"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mechanisms provided for application designer to statically initialize objects. <br /></td></tr>
+<tr class="memdesc:group__api__init"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helpers for static initialization of objects. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__thread" id="r_group__api__thread"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__thread.html">Threading functions</a></td></tr>
-<tr class="memdesc:group__api__thread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Functions providing support for manipulation of system execution state. <br /></td></tr>
+<tr class="memdesc:group__api__thread"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manipulation of thread state API. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:group__api__timer" id="r_group__api__timer"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__timer.html">Timers</a></td></tr>
 <tr class="memdesc:group__api__timer"><td class="mdescLeft">&#160;</td><td class="mdescRight">API to interrupt, or periodically schedule execution of a thread. <br /></td></tr>
@@ -153,77 +151,19 @@ Modules</h2></td></tr>
 <tr class="memitem:group__api__timing" id="r_group__api__timing"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__timing.html">Timing provider API</a></td></tr>
 <tr class="memdesc:group__api__timing"><td class="mdescLeft">&#160;</td><td class="mdescRight">API providing clock source to the kernel. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ga070d2ce7b6bb7e5c05602aa8c308d0c4" id="r_ga070d2ce7b6bb7e5c05602aa8c308d0c4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api.html#ga070d2ce7b6bb7e5c05602aa8c308d0c4">NULL</a>&#160;&#160;&#160;((void *) 0)</td></tr>
-<tr class="memdesc:ga070d2ce7b6bb7e5c05602aa8c308d0c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name the null pointer.  <br /></td></tr>
-<tr class="separator:ga070d2ce7b6bb7e5c05602aa8c308d0c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:gaae12e635a9412afabedb95620d3e2ffe" id="r_gaae12e635a9412afabedb95620d3e2ffe"><td class="memItemLeft" align="right" valign="top">typedef uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a></td></tr>
-<tr class="memdesc:gaae12e635a9412afabedb95620d3e2ffe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data type used for thread IDs.  <br /></td></tr>
-<tr class="separator:gaae12e635a9412afabedb95620d3e2ffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga36958e2082eecb09f367fa4aa3a9a84d" id="r_ga36958e2082eecb09f367fa4aa3a9a84d"><td class="memItemLeft" align="right" valign="top">typedef uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a></td></tr>
-<tr class="memdesc:ga36958e2082eecb09f367fa4aa3a9a84d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data type used for process IDs.  <br /></td></tr>
-<tr class="separator:ga36958e2082eecb09f367fa4aa3a9a84d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:group__api__util" id="r_group__api__util"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__util.html">Utilities</a></td></tr>
+<tr class="memdesc:group__api__util"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is set of small and generally "one can live without" utilities, which may make one's life easier. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Public API for userspace code to interface with the kernel. </p>
 <p>This API provides access to all services of the CMRX RTOS and covers all callbacks CMRX might have into integrators's code. This API is designed to be cross-platform compatible and from the userspace point of view, it is presented as functions that can be called.</p>
-<p>For certain purposes, mainly for customization, CMRX might require integrator to provide some callbacks that CMRX can call. These callbacks are also cross-platform compatible and allow the integrator to customize some basic services such as clock source and power management. </p>
-<h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="ga070d2ce7b6bb7e5c05602aa8c308d0c4" name="ga070d2ce7b6bb7e5c05602aa8c308d0c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga070d2ce7b6bb7e5c05602aa8c308d0c4">&#9670;&#160;</a></span>NULL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define NULL&#160;&#160;&#160;((void *) 0)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Name the null pointer. </p>
-<p>NULL is not a C name, rather than POSIX one. Introduce it here so we can have a named null pointer rather than a magic constant. </p>
-
-</div>
-</div>
-<h2 class="groupheader">Typedef Documentation</h2>
-<a id="ga36958e2082eecb09f367fa4aa3a9a84d" name="ga36958e2082eecb09f367fa4aa3a9a84d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga36958e2082eecb09f367fa4aa3a9a84d">&#9670;&#160;</a></span>Process_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef uint8_t <a class="el" href="group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Data type used for process IDs. </p>
-
-</div>
-</div>
-<a id="gaae12e635a9412afabedb95620d3e2ffe" name="gaae12e635a9412afabedb95620d3e2ffe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaae12e635a9412afabedb95620d3e2ffe">&#9670;&#160;</a></span>Thread_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef uint8_t <a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Data type used for thread IDs. </p>
-
-</div>
-</div>
+<p>These functions fall in one of several categories:</p><ul>
+<li><em>kernel system calls</em> - calling these functions will switch into kernel mode to execute actions which are mostly privileged</li>
+<li><em>library functions</em> - implement functionality completely in userspace, no kernel mode switch is performed</li>
+<li><em>callbacks from kernel</em> - user code doesn't call these functions. Instead kernel will call them at appropriate time. In most cases these functions are called from within kernel context</li>
+</ul>
+<p>In general system calls and library functions are something CMRX provides and callbacks are something CMRX kernel expects to be provided by integrator. Where possible, CMRX itself, CPU or platform integration will provide sane default implementation for callback so integrator doesn't have to implement each and every callback on his own. In some specific cases there is no in-kernel default implementation of callbacks, rather the implementation is in auxiliary library. This is the case for <em>timing provider API</em>. </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- HTML footer for doxygen 1.9.7-->

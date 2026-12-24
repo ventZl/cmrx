@@ -124,8 +124,10 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaf91a7632549783f7a1692b3d4faf0ee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compile time initialization of futex.  <br /></td></tr>
 <tr class="separator:gaf91a7632549783f7a1692b3d4faf0ee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga39e1517235deb01928a1aff095ea9672" id="r_ga39e1517235deb01928a1aff095ea9672"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#ga39e1517235deb01928a1aff095ea9672">FUTEX_SUCCESS</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:ga39e1517235deb01928a1aff095ea9672"><td class="mdescLeft">&#160;</td><td class="mdescRight">Success return value from futex API.  <br /></td></tr>
 <tr class="separator:ga39e1517235deb01928a1aff095ea9672"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga552e957a1d1f9f8a51841c139433d121" id="r_ga552e957a1d1f9f8a51841c139433d121"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#ga552e957a1d1f9f8a51841c139433d121">FUTEX_FAILURE</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ga552e957a1d1f9f8a51841c139433d121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unsuccessful return value from futex API.  <br /></td></tr>
 <tr class="separator:ga552e957a1d1f9f8a51841c139433d121"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -136,17 +138,25 @@ Typedefs</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaf2557b8852c5fded9a610663c7fb4805" id="r_gaf2557b8852c5fded9a610663c7fb4805"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#gaf2557b8852c5fded9a610663c7fb4805">futex_destroy</a> (<a class="el" href="structfutex__t.html">futex_t</a> *futex)</td></tr>
+<tr class="memdesc:gaf2557b8852c5fded9a610663c7fb4805"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy futex.  <br /></td></tr>
 <tr class="separator:gaf2557b8852c5fded9a610663c7fb4805"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga95f34ae7e2f76249680fa5eba45822f2" id="r_ga95f34ae7e2f76249680fa5eba45822f2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#ga95f34ae7e2f76249680fa5eba45822f2">futex_lock</a> (<a class="el" href="structfutex__t.html">futex_t</a> *futex)</td></tr>
+<tr class="memdesc:ga95f34ae7e2f76249680fa5eba45822f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lock futex.  <br /></td></tr>
 <tr class="separator:ga95f34ae7e2f76249680fa5eba45822f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga5b5ed0f811abd4507e34ef34f3d11991" id="r_ga5b5ed0f811abd4507e34ef34f3d11991"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#ga5b5ed0f811abd4507e34ef34f3d11991">futex_unlock</a> (<a class="el" href="structfutex__t.html">futex_t</a> *futex)</td></tr>
+<tr class="memdesc:ga5b5ed0f811abd4507e34ef34f3d11991"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unlock futex.  <br /></td></tr>
 <tr class="separator:ga5b5ed0f811abd4507e34ef34f3d11991"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga74f3090e90f2bed16e323430714c7591" id="r_ga74f3090e90f2bed16e323430714c7591"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__mutex.html#ga74f3090e90f2bed16e323430714c7591">futex_trylock</a> (<a class="el" href="structfutex__t.html">futex_t</a> *futex)</td></tr>
+<tr class="memdesc:ga74f3090e90f2bed16e323430714c7591"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try to lock futex but don't block.  <br /></td></tr>
 <tr class="separator:ga74f3090e90f2bed16e323430714c7591"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Basic synchronization primitives for use inside one process. </p>
-<p>CMRX offers mutual exclusive access facilities for userspace processes. There is an implementation of futex (fast userspace mutex) available and supported. There is also an implementation of mutex (driven by kernel), but this might get deprecated anytime soon. </p>
+<p><code>#include &lt;<a class="el" href="mutex_8h_source.html">cmrx/ipc/mutex.h</a>&gt;</code></p>
+<p>CMRX offers mutual exclusive access facilities for userspace processes based on concept of futexes (fast userspace mutexes) which is available on all platforms that support atomic operations. Futexes are implemented in userspace which gives them speed advantage by avoiding entering kernel mode in many scenarios.</p>
+<p>Platforms which don't support atomics will fall-back to kernel-based mutex implementation which provides same features yet it is considerably slower due to the need to enter kernel mode with every mutex action.</p>
+<p>This selection is made automatically depending on atomics support.</p>
+<p>Regardless of which implementation is used, mutexes are always process-local. Two processes can't share single mutex. This behavior is by design. If two processes need to synchronize, they have to use some other mechanism, such as notifications or RPC calls. </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ga552e957a1d1f9f8a51841c139433d121" name="ga552e957a1d1f9f8a51841c139433d121"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga552e957a1d1f9f8a51841c139433d121">&#9670;&#160;</a></span>FUTEX_FAILURE</h2>
@@ -159,6 +169,8 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Unsuccessful return value from futex API. </p>
 
 </div>
 </div>
@@ -175,7 +187,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Compile time initialization of futex. </p>
-<p>If futex is initialized using this value, then it is not necessary to call <a class="el" href="group__api__mutex.html#ga29d155f0ec6824a9bbf99d301a91fa43" title="Futexes Futex is fast userspace mutex.">futex_init()</a> during runtime. </p>
+<p>If futex is initialized using this value, then it is not necessary to call <a class="el" href="group__api__mutex.html#ga29d155f0ec6824a9bbf99d301a91fa43" title="Initialize futex.">futex_init()</a> during runtime. </p>
 
 </div>
 </div>
@@ -190,6 +202,8 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Success return value from futex API. </p>
 
 </div>
 </div>
@@ -239,6 +253,15 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Destroy futex. </p>
+<p>This function will clean-up futex structure after it was used. Technically it performs same action as <a class="el" href="group__api__mutex.html#ga29d155f0ec6824a9bbf99d301a91fa43">futex_init</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">futex</td><td>pointer to futex structure to be cleared </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FUTEX_SUCCESS </dd></dl>
+
 </div>
 </div>
 <a id="ga29d155f0ec6824a9bbf99d301a91fa43" name="ga29d155f0ec6824a9bbf99d301a91fa43"></a>
@@ -257,8 +280,14 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Futexes Futex is fast userspace mutex. </p>
-<p>Advantage of futex over mutex is, that it can be locked and unlocked completely from userspace. Futexes can be shared safely between threads of single process, yet can't be normally shared between threads of multiple processes unless explicitly placed into shared memory region. </p>
+<p>Initialize futex. </p>
+<p>This function will initialize futex structure before first use. It is an alternatvie to using <a class="el" href="group__api__mutex.html#gaf91a7632549783f7a1692b3d4faf0ee7">FUTEX_STATIC_INIT</a> for cases when mutex is created at runtime. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">futex</td><td>pointer to futex structure to be initialized </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FUTEX_SUCCESS </dd></dl>
 
 </div>
 </div>
@@ -278,6 +307,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Lock futex. </p>
+<p>This function will lock the futex. If futex is already locked by some other thread, this call will block until futex is unlocked by its current holder. Thread waiting for futex is put into sleep and will be woken up once futex is unlocked.</p>
+<p>If there are multiple threads waiting for mutex to be unlocked then the waiting thread with highest priority will be the one which gets hold of futex once it is unlocked.</p>
+<p>If futex is already locked when trying to lock it and the thread which holds the futex has lower priority than the waiting thread then the priority of thread holding the futex will be increased to the priority of the waiting thread until it releases the futex. Once the futex is released the priority boost is cancelled. This can happen multiple times. Each time thread is waiting for mutex, the priority of mutex holder will be raised to the priority of waiter, if it is lower. </p><dl class="section note"><dt>Note</dt><dd>On platforms with atomics support this function bypasses kernel as long as mutex can be locked without contention. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">futex</td><td>pointer to futex structure to be locked </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FUTEX_SUCCESS </dd></dl>
+
 </div>
 </div>
 <a id="ga74f3090e90f2bed16e323430714c7591" name="ga74f3090e90f2bed16e323430714c7591"></a>
@@ -296,6 +337,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Try to lock futex but don't block. </p>
+<p>This function will try to lock futex. If futex is free, it gets locked as if <a class="el" href="group__api__mutex.html#ga95f34ae7e2f76249680fa5eba45822f2">futex_lock()</a> was called. If futex is already locked by another thread then this function will return with error instead of blocking.</p>
+<p>Unlike <code>futex_lock</code>, this function doesn't perform priority boost of mutex holder.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">futex</td><td>pointer to futex structure to be locked </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__api__mutex.html#ga39e1517235deb01928a1aff095ea9672">FUTEX_SUCCESS</a> if mutex was locked, <a class="el" href="group__api__mutex.html#ga552e957a1d1f9f8a51841c139433d121">FUTEX_FAILURE</a> if mutex is already locked by other thread and locking failed. </dd></dl>
+
 </div>
 </div>
 <a id="ga5b5ed0f811abd4507e34ef34f3d11991" name="ga5b5ed0f811abd4507e34ef34f3d11991"></a>
@@ -313,6 +365,19 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Unlock futex. </p>
+<p>This function will unlock the futex. Only futex locked by current thread can be unlocked.</p>
+<p>If there are any other threads waiting for futex to be unlocked, then the thread with highest priority is resumed and becomes new owner of the futex.</p>
+<p>If the priority of current thread was boosted due to blocking another thread with higher priority, this boost is dropped.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Unlocking futex locked by another thread is considered programmer error. It is detected in debug build via ASSERT but ignored in release build.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">futex</td><td>pointer to futex structure to be unlocked </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FUTEX_SUCCESS </dd></dl>
 
 </div>
 </div>

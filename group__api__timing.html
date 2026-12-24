@@ -124,6 +124,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>API providing clock source to the kernel. </p>
+<p><code>#include &lt;<a class="el" href="include_2cmrx_2clock_8h_source.html">cmrx/clock.h</a>&gt;</code></p>
 <p>CMRX kernel needs source of clock to perform certain tasks, such as preemptive multi-threading and reliable implementation of delays and timers. This resource is not provided by the kernel itself. It is a task of the integrator to provide suitable implementation of calls which form the API of timing provider. This gives the integrator a possibility to choose the source of clock which suits his intended purposes the best.</p>
 <p>The design of timing provider API is done in a way that it is possible to implement CPU core power management here as the call directly informs the integrator on how long the kernel is not expecting any CPU activity. Integrator is free to perform the delay in any way available on the target HW, including shutting down the CPU as long as the method implemented is able to resume CPU operation in requested time or very close to it.</p>
 <p>Kernel source tree provides <a class="el" href="group__aux__systick.html">SysTick-Based Timing Provider</a> based on ARM Cortex-M SysTick peripheral. This implementation lacks any form of power management as the SysTick peripheral is only running if CPU clock is also running. It can be used to bootstrap the kernel on the target HW or debug problems with more complex timing providers.</p>

@@ -106,6 +106,7 @@ $(document).ready(function(){initNavTree('group__api__shared.html',''); initResi
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>API to declare memory as shared between two processes. </p>
+<p><code>#include &lt;<a class="el" href="shmem_8h_source.html">cmrx/ipc/shmem.h</a>&gt;</code></p>
 <p>CMRX does not allow for unconditional sharing of memory between two processes. Memory can be shared only between two processes during the remote procedure call. Even at this time, the process which serves the RPC does not have full access to the caller's memory. This is to ensure robustness. If client has a need to communicate larger chunk of data with RPC server, then the buffer holding this data must be marked as belonging to the shared memory. </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ga884c794595c4aa480df9022648c29564" name="ga884c794595c4aa480df9022648c29564"></a>

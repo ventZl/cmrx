@@ -21,6 +21,6 @@ var searchData=
   ['_5fos_5fstart_18',['_os_start',['../group__os.html#gab30027c97dc034137c00192f28c6e178',1,'_os_start(uint8_t start_core):&#160;sched.c'],['../group__os__sched.html#gab30027c97dc034137c00192f28c6e178',1,'_os_start(uint8_t start_core):&#160;sched.c']]],
   ['_5fpad_19',['_pad',['../structExceptionFrame.html#ab21073492e67a0a8d3c116f6840572df',1,'ExceptionFrame']]],
   ['_5friscv_5fefs_20',['_RISCV_EFS',['../group__arch__riscv__exception__frame.html#gac4c7c2eb2682a04de67e6e6bfffb8967',1,'exception_frame.h']]],
-  ['_5frpc_5fcall_21',['_rpc_call',['../group__api__rpc.html#ga3067a4b52c94b272ea467cc46470f804',1,'_rpc_call(unsigned long arg0, unsigned long arg1, unsigned long arg2, unsigned long arg3, void *service, unsigned method, unsigned canary):&#160;rpc.c'],['../group__arch__arm__rpc.html#gadddafb544211d9ec664b57660a5a26eb',1,'_rpc_call(void):&#160;rpc.c']]],
+  ['_5frpc_5fcall_21',['_rpc_call',['../group__arch__arm__rpc.html#gadddafb544211d9ec664b57660a5a26eb',1,'rpc.c']]],
   ['_5fsyscall_5fcount_22',['_SYSCALL_COUNT',['../group__os__syscall.html#gga31e8f196f246216d32eec552c2640f8ca4ca0c68f905e31ed3c06d15fde068f7e',1,'syscalls.h']]]
 ];

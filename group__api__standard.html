@@ -98,15 +98,161 @@ $(document).ready(function(){initNavTree('group__api__standard.html',''); initRe
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#define-members">Macros</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Standard API<div class="ingroups"><a class="el" href="group__api.html">Kernel API</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>API providing standardized access to various aspects required by userland.  
 <a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gac0d275303ced3f7617b7d71fd1464687" id="r_gac0d275303ced3f7617b7d71fd1464687"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#gac0d275303ced3f7617b7d71fd1464687">os_start</a>(<a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a>)&#160;&#160;&#160;<a class="el" href="group__os.html#gab30027c97dc034137c00192f28c6e178">_os_start</a>((<a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a>))</td></tr>
+<tr class="memdesc:gac0d275303ced3f7617b7d71fd1464687"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start up the kernel.  <br /></td></tr>
+<tr class="separator:gac0d275303ced3f7617b7d71fd1464687"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga3237021168ac3f0aa996c3c97b51e323" id="r_ga3237021168ac3f0aa996c3c97b51e323"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#ga3237021168ac3f0aa996c3c97b51e323">get_cpu_freq</a> (void)</td></tr>
+<tr class="memdesc:ga3237021168ac3f0aa996c3c97b51e323"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtain the current CPU frequency.  <br /></td></tr>
+<tr class="separator:ga3237021168ac3f0aa996c3c97b51e323"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab9090f01493a7759cdd3dd5bf4d917d2" id="r_gab9090f01493a7759cdd3dd5bf4d917d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#gab9090f01493a7759cdd3dd5bf4d917d2">getmicrotime</a> (void)</td></tr>
+<tr class="memdesc:gab9090f01493a7759cdd3dd5bf4d917d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtain the current scheduler time.  <br /></td></tr>
+<tr class="separator:gab9090f01493a7759cdd3dd5bf4d917d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae1715e8318d2fce3df9a39f863d9493f" id="r_gae1715e8318d2fce3df9a39f863d9493f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f">shutdown</a> (void)</td></tr>
+<tr class="memdesc:gae1715e8318d2fce3df9a39f863d9493f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shutdown CMRX kernel.  <br /></td></tr>
+<tr class="separator:gae1715e8318d2fce3df9a39f863d9493f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa1fe4414a243f61c85e0a1d2fbd01440" id="r_gaa1fe4414a243f61c85e0a1d2fbd01440"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler</a> (void)</td></tr>
+<tr class="memdesc:gaa1fe4414a243f61c85e0a1d2fbd01440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function executed after kernel is shut down This callback is executed after kernel is shutdown by calling <a class="el" href="group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f">shutdown</a> system call.  <br /></td></tr>
+<tr class="separator:gaa1fe4414a243f61c85e0a1d2fbd01440"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga821cccfa3f3ac511dd361a3544715944" id="r_ga821cccfa3f3ac511dd361a3544715944"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944">diff_microtime</a> (uint32_t older_timestamp, uint32_t newer_timestamp)</td></tr>
+<tr class="memdesc:ga821cccfa3f3ac511dd361a3544715944"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate a distance of two timestamps Small helper function to calculate the time between two timestamps.  <br /></td></tr>
+<tr class="separator:ga821cccfa3f3ac511dd361a3544715944"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>API providing standardized access to various aspects required by userland. </p>
+<p><code>#include &lt;<a class="el" href="cmrx_8h_source.html">cmrx/cmrx.h</a>&gt;</code> </p>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga070d2ce7b6bb7e5c05602aa8c308d0c4" name="ga070d2ce7b6bb7e5c05602aa8c308d0c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga070d2ce7b6bb7e5c05602aa8c308d0c4">&#9670;&#160;</a></span>NULL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NULL&#160;&#160;&#160;((void *) 0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Name the null pointer. </p>
+<p>NULL is not a C name, rather than POSIX one. Introduce it here so we can have a named null pointer rather than a magic constant. </p>
+
+</div>
+</div>
+<a id="gac0d275303ced3f7617b7d71fd1464687" name="gac0d275303ced3f7617b7d71fd1464687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac0d275303ced3f7617b7d71fd1464687">&#9670;&#160;</a></span>os_start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define os_start</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="group__os.html#gab30027c97dc034137c00192f28c6e178">_os_start</a>((<a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a>))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start up the kernel. </p>
+<p>This macro will start the kernel scheduler and never return. It is an alias to <a class="el" href="group__os.html#gab30027c97dc034137c00192f28c6e178">_os_start()</a> kernel function. On unicore platforms this macro takes no arguments. On SMP-capable platforms, this macro takes one argument which denotes which core kernel is starting on. This value must represent the core code is running on otherwise the outcome is undefined.</p>
+<p>It is possible to start CMRX only on some of available cores. During first kernel startup all kernel structures are brought up. During subsequent initialization only structures for that specific core are brought up.</p>
+<p>Unless system is horribly misconfigured, this call will never return. Instead auto-created thread with highest priority will start execution.</p>
+<p>Kernel creates one idle thread during its initialization, so even if all other user-created threads will return and thus cease to exist, this function won't return.</p>
+<p>There is possibility to shut down the kernel by calling <a class="el" href="group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f">shutdown()</a> syscall. This syscall will shutdown kernel scheduler destroying any context that might still be existing. After kernel is stopped, <b>privileged</b> execution will continue in function <a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler</a> instead. This function can be overriden by integrator to perform some custom action, such as handling of firmware update. If no custom override is specified, then default implementation will try to reset the CPU.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">core</td><td>core on which kernel is being started (only for SMP platforms) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="ga36958e2082eecb09f367fa4aa3a9a84d" name="ga36958e2082eecb09f367fa4aa3a9a84d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36958e2082eecb09f367fa4aa3a9a84d">&#9670;&#160;</a></span>Process_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint8_t <a class="el" href="group__api__standard.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Data type used for process IDs. </p>
+
+</div>
+</div>
+<a id="gaae12e635a9412afabedb95620d3e2ffe" name="gaae12e635a9412afabedb95620d3e2ffe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae12e635a9412afabedb95620d3e2ffe">&#9670;&#160;</a></span>Thread_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint8_t <a class="el" href="group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Data type used for thread IDs. </p>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="gaa1fe4414a243f61c85e0a1d2fbd01440" name="gaa1fe4414a243f61c85e0a1d2fbd01440"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa1fe4414a243f61c85e0a1d2fbd01440">&#9670;&#160;</a></span>cmrx_shutdown_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmrx_shutdown_handler </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Function executed after kernel is shut down This callback is executed after kernel is shutdown by calling <a class="el" href="group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f">shutdown</a> system call. </p>
+<p>Kernel guarrantees that this following is true when this handler executes:</p><ul>
+<li>memory protection disabled</li>
+<li>privileged mode execution</li>
+<li>all interrupts disabled</li>
+</ul>
+<p>Integrator can provide their own implementation. If no implementation is provided, then platform code will provide default implementation which will try to reset the CPU.</p>
+<p>The custom implementation should not try to start up the kernel again. </p>
+
+</div>
+</div>
 <a id="ga821cccfa3f3ac511dd361a3544715944" name="ga821cccfa3f3ac511dd361a3544715944"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga821cccfa3f3ac511dd361a3544715944">&#9670;&#160;</a></span>diff_microtime()</h2>
 
@@ -210,8 +356,8 @@ $(document).ready(function(){initNavTree('group__api__standard.html',''); initRe
 <p>Shutdown CMRX kernel. </p>
 <p>This syscall will initiate CMRX kernel shutdown. Kernel shutdown ensures that the timing provider is stopped. Interrupts are also disabled globally. No check on existing threads status is made. It is up to the application developer to ensure that threads are in stable state before kernel is shut down. Any work done and not saved in threads still active will be lost.</p>
 <p>It is not possible to call CMRX system calls once kernel has been shut down. While in general, the possibility of restarting kernel after it has been shut down is not ruled out this workflow is considered as unsupported.</p>
-<p>After kernel is shut down the execution will continue in function named <a class="el" href="group__arch__arm__sched.html#gaa1fe4414a243f61c85e0a1d2fbd01440" title="Default CMRX shutdown handler for ARM CPUs This is default action after for when the CMRX kernel is s...">cmrx_shutdown_handler()</a>. If this function is not defined, then the CPU will be reset.</p>
-<p>CPU state when <a class="el" href="group__arch__arm__sched.html#gaa1fe4414a243f61c85e0a1d2fbd01440" title="Default CMRX shutdown handler for ARM CPUs This is default action after for when the CMRX kernel is s...">cmrx_shutdown_handler()</a> is called:</p><ul>
+<p>After kernel is shut down the execution will continue in function named <a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440" title="Function executed after kernel is shut down This callback is executed after kernel is shutdown by cal...">cmrx_shutdown_handler()</a>. If this function is not defined, then the CPU will be reset.</p>
+<p>CPU state when <a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440" title="Function executed after kernel is shut down This callback is executed after kernel is shutdown by cal...">cmrx_shutdown_handler()</a> is called:</p><ul>
 <li>memory protection disabled</li>
 <li>privileged mode execution</li>
 <li>all interrupts disabled </li>

@@ -72,7 +72,7 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(document).ready(function(){initNavTree('group__util.html',''); initResizable(); });
+$(document).ready(function(){initNavTree('group__api__util.html',''); initResizable(); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -99,22 +99,29 @@ $(document).ready(function(){initNavTree('group__util.html',''); initResizable()
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Modules</a>  </div>
-  <div class="headertitle"><div class="title">Utilities</div></div>
+<a href="#define-members">Macros</a>  </div>
+  <div class="headertitle"><div class="title">Utilities<div class="ingroups"><a class="el" href="group__api.html">Kernel API</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>This is set of small and generally "one can live without" utilities, which may make one's life easier.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="groups" name="groups"></a>
-Modules</h2></td></tr>
-<tr class="memitem:group__util__assert" id="r_group__util__assert"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__util__assert.html">Assertions</a></td></tr>
-<tr class="memdesc:group__util__assert"><td class="mdescLeft">&#160;</td><td class="mdescRight">CMRX SDK provides assertiong mechanism. <br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga40805b5dd56ee36df59a7bbe403ddf33" id="r_ga40805b5dd56ee36df59a7bbe403ddf33"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__util.html#ga40805b5dd56ee36df59a7bbe403ddf33">LOG2</a>(x)&#160;&#160;&#160;(31 - __builtin_clz((uint32_t) x))</td></tr>
+<tr class="memdesc:ga40805b5dd56ee36df59a7bbe403ddf33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns integer lowest aproximation of log_2 for given value.  <br /></td></tr>
+<tr class="separator:ga40805b5dd56ee36df59a7bbe403ddf33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafedd38df23e9c9f801b82b8cdf210dae" id="r_gafedd38df23e9c9f801b82b8cdf210dae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__util.html#gafedd38df23e9c9f801b82b8cdf210dae">LENGTH</a>(obj)&#160;&#160;&#160;(sizeof(obj)/sizeof(obj[0]))</td></tr>
+<tr class="memdesc:gafedd38df23e9c9f801b82b8cdf210dae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns length (count of items) in static array.  <br /></td></tr>
+<tr class="separator:gafedd38df23e9c9f801b82b8cdf210dae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga818b9cca761fe7bc18e4e417da772976" id="r_ga818b9cca761fe7bc18e4e417da772976"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__util.html#ga818b9cca761fe7bc18e4e417da772976">CONTAINER_OF</a>(ptr,  type,  member)</td></tr>
+<tr class="memdesc:ga818b9cca761fe7bc18e4e417da772976"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return pointer to enclosing container.  <br /></td></tr>
+<tr class="separator:ga818b9cca761fe7bc18e4e417da772976"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>This is set of small and generally "one can live without" utilities, which may make one's life easier. </p>
+<p><code>#include &lt;<a class="el" href="util_8h_source.html">cmrx/util.h</a>&gt;</code> </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ga818b9cca761fe7bc18e4e417da772976" name="ga818b9cca761fe7bc18e4e417da772976"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga818b9cca761fe7bc18e4e417da772976">&#9670;&#160;</a></span>CONTAINER_OF</h2>

@@ -7,7 +7,7 @@ var searchData=
   ['setitimer_4',['setitimer',['../group__api__timer.html#ga9f408bf7753a44225214c63f3285e440',1,'timer.c']]],
   ['setpriority_5',['setpriority',['../group__api__thread.html#gab13bfc45ea05bc055136cae96968ce48',1,'thread.c']]],
   ['shim_5fexception_5fframe_6',['shim_exception_frame',['../group__arch__arm__cortex.html#gac470240d0e3c9bfe8229063bd1428bbc',1,'shim_exception_frame(ExceptionFrame *frame, unsigned args, bool fp_active):&#160;cortex.c'],['../group__arch__arm__syscall.html#gac470240d0e3c9bfe8229063bd1428bbc',1,'shim_exception_frame(ExceptionFrame *frame, unsigned args, bool fp_active):&#160;cortex.c']]],
-  ['shutdown_7',['shutdown',['../group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f',1,'std.c']]],
+  ['shutdown_7',['shutdown',['../group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f',1,'shutdown(void):&#160;std.c'],['../group__api__standard.html#gae1715e8318d2fce3df9a39f863d9493f',1,'shutdown(void):&#160;std.c']]],
   ['sigalrm_5fhandler_8',['sigalrm_handler',['../group__arch__linux__timing.html#ga74573251c13c5718ef5ecce89db72430',1,'sigalrm_handler(int signo):&#160;clock.c'],['../group__arch__linux__timing.html#ga74573251c13c5718ef5ecce89db72430',1,'sigalrm_handler(int signo):&#160;clock.c']]],
   ['signal_9',['signal',['../group__api__signal.html#ga5233cb076826bc9fadbd4ee4f682798f',1,'signal.h']]],
   ['signal_5fhandler_10',['signal_handler',['../group__api__signal.html#ga4c22aec4321370191f001cc519c4d6e0',1,'signal.c']]],

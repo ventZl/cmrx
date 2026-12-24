@@ -352,7 +352,7 @@ Port implementation sources</h1>
         <tr>
           <td class="memname">void os_boot_thread </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>&#160;</td>
           <td class="paramname"><em>boot_thread</em></td><td>)</td>
           <td></td>
         </tr>
@@ -577,10 +577,10 @@ Port implementation sources</h1>
 </div><div class="memdoc">
 
 <p>Stop running the kernel. </p>
-<p>Return to bare metal execution mode similar to one after CPU reset. This function should configure the CPU to continue execution in privileged mode not distinguishing between thread and kernel space. Once this mode is configured the function <a class="el" href="group__arch__arm__sched.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler()</a> should be executed.</p>
+<p>Return to bare metal execution mode similar to one after CPU reset. This function should configure the CPU to continue execution in privileged mode not distinguishing between thread and kernel space. Once this mode is configured the function <a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler()</a> should be executed.</p>
 <p>This is a point of no return. Code here is free to destroy any previous context.</p>
 <p>Stop running the kernel.</p>
-<p>This is platform-specific way of how to shutdown the kernel. In this case an interrupt frame is forged on stack that will resemble a frame returning back to the <a class="el" href="group__arch__arm__sched.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler</a> function. The result of running this function will be that the processor leaves the handler mode, enters privileged thread mode and will be using MSP. </p>
+<p>This is platform-specific way of how to shutdown the kernel. In this case an interrupt frame is forged on stack that will resemble a frame returning back to the <a class="el" href="group__api__standard.html#gaa1fe4414a243f61c85e0a1d2fbd01440">cmrx_shutdown_handler</a> function. The result of running this function will be that the processor leaves the handler mode, enters privileged thread mode and will be using MSP. </p>
 
 </div>
 </div>
@@ -637,7 +637,7 @@ Port implementation sources</h1>
         <tr>
           <td class="memname">int os_process_create </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="group__api__standard.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a>&#160;</td>
           <td class="paramname"><em>process_id</em>, </td>
         </tr>
         <tr>
@@ -823,7 +823,7 @@ Port implementation sources</h1>
         <tr>
           <td class="memname">int os_set_syscall_return_value </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>&#160;</td>
           <td class="paramname"><em>thread_id</em>, </td>
         </tr>
         <tr>

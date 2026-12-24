@@ -135,13 +135,13 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:ga59b9ffdaff162b7deb5f6d34348513d9" id="r_ga59b9ffdaff162b7deb5f6d34348513d9"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__os__kernel.html#ga59b9ffdaff162b7deb5f6d34348513d9">OS_RPC_stack</a>[8]</td></tr>
+<tr class="memitem:ga59b9ffdaff162b7deb5f6d34348513d9" id="r_ga59b9ffdaff162b7deb5f6d34348513d9"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="group__api__standard.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__os__kernel.html#ga59b9ffdaff162b7deb5f6d34348513d9">OS_RPC_stack</a>[8]</td></tr>
 <tr class="memdesc:ga59b9ffdaff162b7deb5f6d34348513d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">RPC call owner process stack.  <br /></td></tr>
 <tr class="separator:ga59b9ffdaff162b7deb5f6d34348513d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga680eadb82b6578f258791cef85501af2" id="r_ga680eadb82b6578f258791cef85501af2"><td class="memItemLeft" align="right" valign="top">typedef int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__os__kernel.html#ga680eadb82b6578f258791cef85501af2">Event_t</a></td></tr>
 <tr class="memdesc:ga680eadb82b6578f258791cef85501af2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type to carry event being notified.  <br /></td></tr>
 <tr class="separator:ga680eadb82b6578f258791cef85501af2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gabc7393f4b316cb35167cd4de7ba83be8" id="r_gabc7393f4b316cb35167cd4de7ba83be8"><td class="memItemLeft" align="right" valign="top">typedef void()&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__os__kernel.html#gabc7393f4b316cb35167cd4de7ba83be8">WaitHandler_t</a>(const void *, <a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>, int, <a class="el" href="group__os__kernel.html#ga680eadb82b6578f258791cef85501af2">Event_t</a>)</td></tr>
+<tr class="memitem:gabc7393f4b316cb35167cd4de7ba83be8" id="r_gabc7393f4b316cb35167cd4de7ba83be8"><td class="memItemLeft" align="right" valign="top">typedef void()&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__os__kernel.html#gabc7393f4b316cb35167cd4de7ba83be8">WaitHandler_t</a>(const void *, <a class="el" href="group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>, int, <a class="el" href="group__os__kernel.html#ga680eadb82b6578f258791cef85501af2">Event_t</a>)</td></tr>
 <tr class="memdesc:gabc7393f4b316cb35167cd4de7ba83be8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prototype for function that handles thread wakeup on notification.  <br /></td></tr>
 <tr class="separator:gabc7393f4b316cb35167cd4de7ba83be8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -176,7 +176,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Basic structures that contain the internal state of kernel. </p>
-<p>Kernel is built around minimalistic core, which consists of prioritized thread scheduler. Scheduler can be started up after basic HW setup is done by calling <a class="el" href="group__os.html#gac0d275303ced3f7617b7d71fd1464687">os_start()</a>. This will collect all auto-started threads, prepare them and start thread scheduler. All other mechanisms are built around thread scheduler. </p>
+<p>Kernel is built around minimalistic core, which consists of prioritized thread scheduler. Scheduler can be started up after basic HW setup is done by calling <a class="el" href="group__api__standard.html#gac0d275303ced3f7617b7d71fd1464687">os_start()</a>. This will collect all auto-started threads, prepare them and start thread scheduler. All other mechanisms are built around thread scheduler. </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="gacb3141cb0632564896b1cd9cc0a32f06" name="gacb3141cb0632564896b1cd9cc0a32f06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gacb3141cb0632564896b1cd9cc0a32f06">&#9670;&#160;</a></span>OS_STACK_DWORD</h2>
@@ -231,7 +231,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef <a class="el" href="group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a> OS_RPC_stack[8]</td>
+          <td class="memname">typedef <a class="el" href="group__api__standard.html#ga36958e2082eecb09f367fa4aa3a9a84d">Process_t</a> OS_RPC_stack[8]</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -248,7 +248,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef void() WaitHandler_t(const void *, <a class="el" href="group__api.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>, int, <a class="el" href="group__os__kernel.html#ga680eadb82b6578f258791cef85501af2">Event_t</a>)</td>
+          <td class="memname">typedef void() WaitHandler_t(const void *, <a class="el" href="group__api__standard.html#gaae12e635a9412afabedb95620d3e2ffe">Thread_t</a>, int, <a class="el" href="group__os__kernel.html#ga680eadb82b6578f258791cef85501af2">Event_t</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

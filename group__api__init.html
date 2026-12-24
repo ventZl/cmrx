@@ -98,15 +98,37 @@ $(document).ready(function(){initNavTree('group__api__init.html',''); initResiza
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#define-members">Macros</a>  </div>
   <div class="headertitle"><div class="title">Static initialization<div class="ingroups"><a class="el" href="group__api.html">Kernel API</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Mechanisms provided for application designer to statically initialize objects.  
+<p>Helpers for static initialization of objects.  
 <a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gaa4a137442c139400b647ac62b40ea51a" id="r_gaa4a137442c139400b647ac62b40ea51a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html#gaa4a137442c139400b647ac62b40ea51a">VTABLE</a>&#160;&#160;&#160;CMRX_VTABLE_SPECIFIER</td></tr>
+<tr class="memdesc:gaa4a137442c139400b647ac62b40ea51a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define structure to be a VTABLE definition.  <br /></td></tr>
+<tr class="separator:gaa4a137442c139400b647ac62b40ea51a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac9006478e1f1b60bc348f45b4eb0575" id="r_gaac9006478e1f1b60bc348f45b4eb0575"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html#gaac9006478e1f1b60bc348f45b4eb0575">OS_APPLICATION_MMIO_RANGE</a>(application,  from,  to)</td></tr>
+<tr class="memdesc:gaac9006478e1f1b60bc348f45b4eb0575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define the MMIO range accessible by the said application.  <br /></td></tr>
+<tr class="separator:gaac9006478e1f1b60bc348f45b4eb0575"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaef7fd4ff3de50fb8b7bb9d5b51363278" id="r_gaef7fd4ff3de50fb8b7bb9d5b51363278"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html#gaef7fd4ff3de50fb8b7bb9d5b51363278">OS_APPLICATION_MMIO_RANGES</a>(application,  from,  to,  from2,  to2)</td></tr>
+<tr class="memdesc:gaef7fd4ff3de50fb8b7bb9d5b51363278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define two MMIO range accessible by the said application.  <br /></td></tr>
+<tr class="separator:gaef7fd4ff3de50fb8b7bb9d5b51363278"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab5f63b29702312bedfe955e8465891cd" id="r_gab5f63b29702312bedfe955e8465891cd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html#gab5f63b29702312bedfe955e8465891cd">OS_APPLICATION</a>(application)&#160;&#160;&#160;CMRX_APPLICATION_INSTANCE_CONSTRUCTOR(application)</td></tr>
+<tr class="memdesc:gab5f63b29702312bedfe955e8465891cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare userspace process.  <br /></td></tr>
+<tr class="separator:gab5f63b29702312bedfe955e8465891cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab0cfed2a7b7800c9b487db972328ef5d" id="r_gab0cfed2a7b7800c9b487db972328ef5d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__init.html#gab0cfed2a7b7800c9b487db972328ef5d">OS_THREAD_CREATE</a>(application,  entrypoint,  data,  priority,  <a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a>)&#160;&#160;&#160;    _OS_THREAD_CREATE(application, entrypoint, data, priority, <a class="el" href="group__os__sched.html#ga2057e79833f71e7a4793d51bc2dca106">core</a>)</td></tr>
+<tr class="memdesc:gab0cfed2a7b7800c9b487db972328ef5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread autostart facility.  <br /></td></tr>
+<tr class="separator:gab0cfed2a7b7800c9b487db972328ef5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<p>Mechanisms provided for application designer to statically initialize objects. </p>
-<p>These mechanisms are provided, so that various structures are generated into application image. These replace need to call os routines manually. Currently it is possible to statically initialize processes and threads. </p>
+<p>Helpers for static initialization of objects. </p>
+<p><code>#include &lt;<a class="el" href="include_2cmrx_2application_8h_source.html">cmrx/application.h</a>&gt;</code></p>
+<p>Mechanisms provided for application designer to statically initialize objects. These mechanisms are provided, so that various structures are generated into application image. These replace need to call os routines manually. Currently it is possible to statically initialize processes and threads. </p>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="gab5f63b29702312bedfe955e8465891cd" name="gab5f63b29702312bedfe955e8465891cd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab5f63b29702312bedfe955e8465891cd">&#9670;&#160;</a></span>OS_APPLICATION</h2>

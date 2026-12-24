@@ -14,7 +14,5 @@ var group__api =
     [ "Threading functions", "group__api__thread.html", "group__api__thread" ],
     [ "Timers", "group__api__timer.html", "group__api__timer" ],
     [ "Timing provider API", "group__api__timing.html", "group__api__timing" ],
-    [ "NULL", "group__api.html#ga070d2ce7b6bb7e5c05602aa8c308d0c4", null ],
-    [ "Process_t", "group__api.html#ga36958e2082eecb09f367fa4aa3a9a84d", null ],
-    [ "Thread_t", "group__api.html#gaae12e635a9412afabedb95620d3e2ffe", null ]
+    [ "Utilities", "group__api__util.html", "group__api__util" ]
 ];

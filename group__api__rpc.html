@@ -104,7 +104,7 @@ $(document).ready(function(){initNavTree('group__api__rpc.html',''); initResizab
 </div><!--header-->
 <div class="contents">
 
-<p>API to perform calls that execute in foreign process.  
+<p>API to create remote procedure call services and to call them.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -116,15 +116,19 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga3467c0dc3f1f95bb00289609f2ce35f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extended version of IMPLEMENTATION macro.  <br /></td></tr>
 <tr class="separator:ga3467c0dc3f1f95bb00289609f2ce35f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac79f9e6f9c7223d603a5ac7365617ea7" id="r_gac79f9e6f9c7223d603a5ac7365617ea7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__rpc.html#gac79f9e6f9c7223d603a5ac7365617ea7">INSTANCE</a>(a)&#160;&#160;&#160;void * a ## _</td></tr>
-<tr class="memdesc:gac79f9e6f9c7223d603a5ac7365617ea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark function argument as reference to current service instance.  <br /></td></tr>
+<tr class="memdesc:gac79f9e6f9c7223d603a5ac7365617ea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function argument referencing current service instance.  <br /></td></tr>
 <tr class="separator:gac79f9e6f9c7223d603a5ac7365617ea7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga50383951d2a9d4f1a855b2cec5e03274" id="r_ga50383951d2a9d4f1a855b2cec5e03274"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__api__rpc.html#ga50383951d2a9d4f1a855b2cec5e03274">this</a>&#160;&#160;&#160;CMRX_THIS_HELPER(CMRX__INTERFACE__COUNTER)</td></tr>
 <tr class="memdesc:ga50383951d2a9d4f1a855b2cec5e03274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access current service instance.  <br /></td></tr>
 <tr class="separator:ga50383951d2a9d4f1a855b2cec5e03274"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<p>API to perform calls that execute in foreign process. </p>
-<p>API to create remote procedure call services and to call them.</p>
+<p>API to create remote procedure call services and to call them. </p>
+<p><code>#include &lt;<a class="el" href="include_2cmrx_2ipc_2rpc_8h_source.html">cmrx/ipc/rpc.h</a>&gt;</code> when executing RPC calls</p>
+<p><code>#include &lt;<a class="el" href="interface_8h_source.html">cmrx/rpc/interface.h</a>&gt;</code> when declaring RPC interfaces</p>
+<p><code>#include &lt;<a class="el" href="implementation_8h_source.html">cmrx/rpc/implementation.h</a>&gt;</code> when implementing RPC interfaces</p>
+<p>Remote Procedure Calls are main mechanism to perform IPC (inter-process calls) in CMRX.</p>
+<p>RPC servers provide implementation of some (possibly generic) RPC interface which clients call.</p>
 <h1><a class="anchor" id="api_rpc_overview"></a>
 RPC mechanism overview</h1>
 <p>RPC mechanism is client-server-like mechanism based on interfaces. First, the interface must exist. This interface defines a range of operations that can be performed on some object. Next, any process within CMRX is free to provide an implementation of this interface. Then, it can define as many objects which support this implementation as it wants.</p>
@@ -165,7 +169,8 @@ RPC service instances</h1>
 </div><div class="memdoc">
 
 <p>Begin implementation of interface for service. </p>
-<p>Use of this macro starts implementation of methods for certain service. It enables use of the <code>this</code> term to refer to the service instance current during the method call. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Use of this macro starts implementation of methods for certain service. It enables use of the <code>this</code> term to refer to the service instance current during the method call. </p><dl class="section note"><dt>Note</dt><dd>This macro is deprecated. Use <a class="el" href="group__api__rpc.html#ga3467c0dc3f1f95bb00289609f2ce35f8">IMPLEMENTATION_OF</a> instead as it provides extended compile-time type checking. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">service</td><td>name of type which describes the service whose methods are being implemented </td></tr>
   </table>
@@ -203,7 +208,9 @@ RPC service instances</h1>
 <div class="line">_Static_assert(CMRX_CHECK_INTERFACE_MATCH(service, interface), CMRX_IMPLEMENTATION_TYPE_HELPER(service, interface))</div>
 </div><!-- fragment -->
 <p>Extended version of IMPLEMENTATION macro. </p>
-<p>Use of this macro starts implementation of methods for certain service. It enables use of the <code>this</code> term to refer to the service instance current during the method call. Another function of this macro is that it generates a static assert to check, if the type of interface implemented by the service matches the one, which is expected here </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Use this macro to start implementation of methods for certain service. It enables use of the <code>this</code> term to refer to the service instance current during the method call.</p>
+<p>This macro will cause compilation error if type specified in <code>interface</code> argument does not match the type of <code>vtable</code> member of <code>service</code> type.</p>
+<p>Such check provides extended type safety of interfaces as typo in interface name or inadvertent API change won't cause blind type casts to wrong types. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">service</td><td>type of structure, which holds instances of service </td></tr>
     <tr><td class="paramname">interface</td><td>type describing virtual method table of the implemented interface </td></tr>
@@ -229,8 +236,9 @@ RPC service instances</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Mark function argument as reference to current service instance. </p>
-<p>Syntactic sugar to make argument type-compatible with interface declaration. This allows to work with any specific type of service inside its implementation and use of such specialized implementations to initialize generic interface. </p><dl class="section note"><dt>Note</dt><dd>As a matter of fact, the only allowed argument of this macro is <code>this</code></dd>
+<p>Function argument referencing current service instance. </p>
+<p>Syntactic sugar to make argument type-compatible with interface declaration. Always use it as first argument of RPC interface function prototypes.</p>
+<p>It aids with implementation of clever type erasure and compile-time type-checking of interfaces. Whenever RPC interface is declared, <code>INSTANCE</code> will perform type erasure so compilers won't emit type mismatch warnings. During RPC interface implementation, <code>INSTANCE</code> together with <code>IMPLEMENTATION_OF</code> will transparently behave as specific type declaration. </p><dl class="section note"><dt>Note</dt><dd>As a matter of fact, the only allowed argument of this macro is <code>this</code></dd>
 <dd>
 Due to the API of RPC calls, you <em>HAVE</em> to use this macro on 1st argument of method definition. </dd></dl>
 
@@ -263,10 +271,34 @@ Due to the API of RPC calls, you <em>HAVE</em> to use this macro on 1st argument
 </div><div class="memdoc">
 
 <p>Perform typecast of the service if and only if both services implement the same interface. </p>
-<p>This macro performs conditional typecasting of service type to another service type. Type cast will only be performed if both services implement the same interface type (which means that both services contain vtable member and both these vtable members are of the same type). If service types don't match the typecast won't be made, most probably leading to a compilation warning that pointer types don't match. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>This is a helper macro to perform type-safe typecasting of services to another compatible service type. The most common usage of this macro is during implementation of dependency injection. Objects which are injected with dependencies only care about interface and not about specific details but they will be injected with specific object type.</p>
+<p>Injected object may perform type-safe type erasure by declaring semi-opaque type, like: </p><div class="fragment"><div class="line"><span class="keyword">struct </span>DigestedInterfaceVtable; <span class="comment">// forward declaration of consumed interface</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>InjectedService {</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">struct </span>DigestedInterfaceVtable * vtable;</div>
+<div class="line">};</div>
+</div><!-- fragment --><p>Whenever pointer to dependency needs to be used, <code>InjectedService</code> type will be used instead. To ensure that injected dependency interface will match expected interface <code>interface_cast</code> can be used:</p>
+<div class="fragment"><div class="line"><span class="comment">// provides dependency_inst variable</span></div>
+<div class="line"><span class="preprocessor">#include &lt;dependency/interface.&gt;</span></div>
+<div class="line"><span class="comment">// Forward declaration of vtable for this service</span></div>
+<div class="line"><span class="keyword">extern</span> <span class="keyword">struct </span>MyVtable service_vtable;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Declaration of service instance structure</span></div>
+<div class="line"><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">struct </span>MyVtable * vtable;</div>
+<div class="line">    <span class="keyword">struct </span>InjectedService * dependency;</div>
+<div class="line">} MyService_t;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Instantiaton of service</span></div>
+<div class="line">MyService_t service_inst {</div>
+<div class="line">    .vtable = &amp;service_vtable,</div>
+<div class="line">    .dependency = <a class="code hl_define" href="group__api__rpc.html#ga81ba1a4a057e20afe2dff72090f8193d">interface_cast</a>(<span class="keyword">struct</span> InjectedService, &amp;dependency_inst)</div>
+<div class="line">};</div>
+<div class="ttc" id="agroup__api__rpc_html_ga81ba1a4a057e20afe2dff72090f8193d"><div class="ttname"><a href="group__api__rpc.html#ga81ba1a4a057e20afe2dff72090f8193d">interface_cast</a></div><div class="ttdeci">#define interface_cast(type, service)</div><div class="ttdoc">Perform typecast of the service if and only if both services implement the same interface.</div><div class="ttdef"><b>Definition</b> rpc.h:160</div></div>
+</div><!-- fragment --><p>interface_cast will only be perform type cast if interface type <code>services</code> implements matches the interface implemented by <code>type</code>. Otherwise typecast won't be performed, most probably leading to type mismatch warnings or errors. In above example, interface_cast will perform cast only if <code>vtable</code> of <code>dependency_inst</code> has the same type as <code>vtable</code> in <code>MyService_t</code> type. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">type</td><td>resulting service type </td></tr>
-    <tr><td class="paramname">service</td><td>pointer to service </td></tr>
+    <tr><td class="paramname">service</td><td>pointer to incoming service </td></tr>
   </table>
   </dd>
 </dl>
@@ -306,7 +338,7 @@ Due to the API of RPC calls, you <em>HAVE</em> to use this macro on 1st argument
 </div><div class="memdoc">
 
 <p>User-visible way to perform remote procedure call. </p>
-<p>Calls service published by different thread and/or process. Service can take 0 to 4 arguments, which are passed down to it. Return value of service is passed back to the caller. Services are represented by structures allocated in service provider thread. These structures have to contain pointer to their virtual method table as their first member. Virtual method table is then queried for presence of method name used to perform the call. If such method exists, then arguments used to perform the call are checked against method prototype. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Calls service published by different thread and/or process. Service can take 0 to 4 arguments, which are passed down to it. Return value of service is passed back to the caller. Services are represented by structures allocated in service provider thread. These structures have to contain pointer to their virtual method table as their first member. Virtual method table is then queried for presence of method name used to perform the call. If such method exists, then arguments used to perform the call are checked against method prototype. This call will perform compile-time type checking of amount and types of arguments to RPC call to the same extent standard function calls get. If there is fewer or more arguments than there should be, build will fail. If types of arguments to RPC call are not compatible build will also fail. If method specified by <code>method_name</code> doesn't exist in interface implemented by <code>service_instance</code>, build will fail. At runtime, it will be checked if <code>service_instance</code> passed is eligible for being called as service. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">service_instance</td><td>address of service instance, which is being called </td></tr>
     <tr><td class="paramname">method_name</td><td>name of method within service, which has to be called </td></tr>
@@ -331,104 +363,6 @@ Due to the API of RPC calls, you <em>HAVE</em> to use this macro on 1st argument
 
 <p>Access current service instance. </p>
 <p><code>this</code> provides access to the current service instance. It is always typed correctly to access members of service currently being implemented. </p>
-
-</div>
-</div>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="ga3067a4b52c94b272ea467cc46470f804" name="ga3067a4b52c94b272ea467cc46470f804"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga3067a4b52c94b272ea467cc46470f804">&#9670;&#160;</a></span>_rpc_call()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> int _rpc_call </td>
-          <td>(</td>
-          <td class="paramtype">unsigned long&#160;</td>
-          <td class="paramname"><em>arg0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned long&#160;</td>
-          <td class="paramname"><em>arg1</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned long&#160;</td>
-          <td class="paramname"><em>arg2</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned long&#160;</td>
-          <td class="paramname"><em>arg3</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>service</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned&#160;</td>
-          <td class="paramname"><em>method</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned&#160;</td>
-          <td class="paramname"><em>canary</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Internal implementation of remote procedure call in userspace. </p>
-<p>This function is actually called when user calles <a class="el" href="group__api__rpc.html#ga896b17abf6ce670f5000ac4a0852393f">rpc_call()</a>. The only difference is, that this signature takes method number instead it's name. Macro rpc_call will figure this out automatically.</p>
-<dl class="section note"><dt>Note</dt><dd>Don't use this call directly, use <a class="el" href="group__api__rpc.html#ga896b17abf6ce670f5000ac4a0852393f">rpc_call</a> macro that performs some essential type checking before performing the call.</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">service</td><td>address of service instance </td></tr>
-    <tr><td class="paramname">method</td><td>offset of method in VMT of service </td></tr>
-    <tr><td class="paramname">arg0</td><td>1st argument to the RPC call </td></tr>
-    <tr><td class="paramname">arg1</td><td>2nd argument to the RPC call </td></tr>
-    <tr><td class="paramname">arg2</td><td>3rd argument to the RPC call </td></tr>
-    <tr><td class="paramname">arg3</td><td>4th argument to the RPC call </td></tr>
-    <tr><td class="paramname">canary</td><td>canary value passed to the call </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>whatever service method returns </dd></dl>
-
-</div>
-</div>
-<a id="gaf78e5f7fb20b02cbff061e5ea6daaed3" name="gaf78e5f7fb20b02cbff061e5ea6daaed3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaf78e5f7fb20b02cbff061e5ea6daaed3">&#9670;&#160;</a></span>rpc_return()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="group__os__syscall.html#ga6c52288e9645b2cd2c4ada0577669340">__SYSCALL</a> void rpc_return </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>The way how RPC returns. </p>
-<p>Used automatically.</p>
-<p>Kernel uses this to return from RPC. It is hooked into RPC call chain automatically, no need to call it manually from RPC method. It is sufficient to return from RPC to call this. </p>
 
 </div>
 </div>

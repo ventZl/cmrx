@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['data_0',['data',['../mem_model.html#autotoc_md37',1,'Code and read-only data'],['../structOS__thread__create__t.html#a0ce5624721f9e81bade70aea96d6ac22',1,'OS_thread_create_t::data'],['../group__os__tracing.html#os_tracing_retrieving',1,'Retrieving trace data']]],
+  ['data_0',['data',['../mem_model.html#autotoc_md47',1,'Code and read-only data'],['../structOS__thread__create__t.html#a0ce5624721f9e81bade70aea96d6ac22',1,'OS_thread_create_t::data'],['../group__os__tracing.html#os_tracing_retrieving',1,'Retrieving trace data']]],
   ['declare_20interfaces_1',['Declare interfaces',['../rpc_intro.html#autotoc_md56',1,'']]],
   ['declare_20services_2',['Declare services',['../rpc_intro.html#autotoc_md57',1,'']]],
   ['define_20service_20implementation_3',['Define service implementation',['../rpc_intro.html#autotoc_md58',1,'']]],
@@ -13,11 +13,11 @@ var searchData=
   ['destroy_10',['destroy',['../structQueueInterface.html#ad826f2ff621e2220098e591056b4a42c',1,'QueueInterface']]],
   ['details_11',['Implementation details',['../group__arch__linux__impl.html',1,'']]],
   ['development_20environment_12',['Development Environment',['../dev_env.html',1,'overview']]],
-  ['device_13',['device',['../findcmsis.html#autotoc_md27',1,'DEVICE'],['../structEmuDummyPeripheral__t.html#a90ad79b58b95e238446c2683086be8fc',1,'EmuDummyPeripheral_t::device']]],
+  ['device_13',['device',['../structEmuDummyPeripheral__t.html#a90ad79b58b95e238446c2683086be8fc',1,'EmuDummyPeripheral_t::device'],['../findcmsis.html#autotoc_md27',1,'DEVICE']]],
   ['device_5finclude_5ffilename_14',['DEVICE_INCLUDE_FILENAME',['../findcmsis.html#autotoc_md29',1,'']]],
-  ['diff_5fmicrotime_15',['diff_microtime',['../group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944',1,'std.c']]],
+  ['diff_5fmicrotime_15',['diff_microtime',['../group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944',1,'diff_microtime(uint32_t older_timestamp, uint32_t newer_timestamp):&#160;std.c'],['../group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944',1,'diff_microtime(uint32_t older_timestamp, uint32_t newer_timestamp):&#160;std.c']]],
   ['directories_16',['Source and header directories',['../dev_env.html#autotoc_md67',1,'']]],
-  ['disclosure_20guidelines_17',['Responsible Disclosure Guidelines',['../md_SECURITY.html#autotoc_md49',1,'']]],
+  ['disclosure_20guidelines_17',['Responsible Disclosure Guidelines',['../md_SECURITY.html#autotoc_md45',1,'']]],
   ['dispatch_5fargs_18',['dispatch_args',['../structsyscall__dispatch__t.html#abe3fead5ca32c67373a3f2e5035d5ef7',1,'syscall_dispatch_t']]],
   ['dispatch_5ftarget_19',['dispatch_target',['../structsyscall__dispatch__t.html#ab5684536818cdbc428d1689b3195a52c',1,'syscall_dispatch_t']]],
   ['do_5fset_5ftimed_5fevent_20',['do_set_timed_event',['../group__os__timer.html#ga06ac70249990d2091bfe913282e0ede5',1,'timer.c']]],
