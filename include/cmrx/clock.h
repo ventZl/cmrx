@@ -2,6 +2,8 @@
 /** @defgroup api_timing Timing provider API 
  * @ingroup api 
  * API providing clock source to the kernel.
+ *
+ * `#include <cmrx/clock.h>`
  * 
  * CMRX kernel needs source of clock to perform certain tasks, such as preemptive
  * multi-threading and reliable implementation of delays and timers. This resource

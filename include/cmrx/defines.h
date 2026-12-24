@@ -6,19 +6,34 @@
  * might have into integrators's code. This API is designed to be cross-platform compatible
  * and from the userspace point of view, it is presented as functions that can be called.
  *
- * For certain purposes, mainly for customization, CMRX might require integrator to provide
- * some callbacks that CMRX can call. These callbacks are also cross-platform compatible and
- * allow the integrator to customize some basic services such as clock source and power
- * management.
+ * These functions fall in one of several categories:
+ * - *kernel system calls* - calling these functions will switch into kernel mode to execute
+ *   actions which are mostly privileged
+ * - *library functions* - implement functionality completely in userspace, no kernel mode
+ *   switch is performed
+ * - *callbacks from kernel* - user code doesn't call these functions. Instead kernel will
+ *   call them at appropriate time. In most cases these functions are called from within
+ *   kernel context
  *
- * @{
+ * In general system calls and library functions are something CMRX provides and callbacks
+ * are something CMRX kernel expects to be provided by integrator. Where possible, CMRX itself,
+ * CPU or platform integration will provide sane default implementation for callback so
+ * integrator doesn't have to implement each and every callback on his own. In some specific
+ * cases there is no in-kernel default implementation of callbacks, rather the implementation
+ * is in auxiliary library. This is the case for *timing provider API*.
+ *
  */
 #pragma once
 
 #include <stdint.h>
 
 /** @defgroup api_errors Named constants for errors
+ * @ingroup api
  * Types of errors system calls in CMRX can return.
+ *
+ * `#include <cmrx/defines.h>`
+ *
+ * These are names for error returned by CMRX system call API.
  * @{
  */
 /// No error. Operation completed successfully
@@ -59,6 +74,9 @@
 /// Internal error. No more free threads
 #define E_OUT_OF_THREADS        0xFF
 /** @} */
+
+/** @ingroup api_standard
+ * @{ */
 
 /** Name the null pointer.
  * NULL is not a C name, rather than POSIX one. Introduce it here so we can

@@ -18,12 +18,6 @@
 #include <conf/kernel.h>
 #include <arch/sysenter.h>
 
-#ifdef CMRX_ARCH_SMP_SUPPORTED
-#   define os_start(core) _os_start((core))
-#else
-#   define os_start() _os_start(0)
-#endif
-
 // Declaring this as noreturn will break HIL tests
 extern void _os_start(uint8_t start_core);
 
@@ -32,11 +26,44 @@ extern void _os_start(uint8_t start_core);
 /** @defgroup api_standard Standard API
  * @ingroup api
  * API providing standardized access to various aspects required by userland.
- */
-
-/**
- * @ingroup api_standard
+ *
+ * `#include <cmrx/cmrx.h>`
+ *
  * @{ */
+
+/** Start up the kernel.
+ * This macro will start the kernel scheduler and never return. It is an
+ * alias to @ref _os_start() kernel function. On unicore platforms this macro
+ * takes no arguments. On SMP-capable platforms, this macro takes one argument
+ * which denotes which core kernel is starting on. This value must represent
+ * the core code is running on otherwise the outcome is undefined.
+ *
+ * It is possible to start CMRX only on some of available cores. During
+ * first kernel startup all kernel structures are brought up. During subsequent
+ * initialization only structures for that specific core are brought up.
+ *
+ * Unless system is horribly misconfigured, this call will never return.
+ * Instead auto-created thread with highest priority will start execution.
+ *
+ * Kernel creates one idle thread during its initialization, so even if all
+ * other user-created threads will return and thus cease to exist, this function
+ * won't return.
+ *
+ * There is possibility to shut down the kernel by calling @ref shutdown() syscall.
+ * This syscall will shutdown kernel scheduler destroying any context that might
+ * still be existing. After kernel is stopped, **privileged** execution will
+ * continue in function @ref cmrx_shutdown_handler instead. This function
+ * can be overriden by integrator to perform some custom action, such as handling
+ * of firmware update. If no custom override is specified, then default
+ * implementation will try to reset the CPU.
+ *
+ * @param core core on which kernel is being started (only for SMP platforms)
+ */
+#ifdef CMRX_ARCH_SMP_SUPPORTED
+#   define os_start(core) _os_start((core))
+#else
+#   define os_start() _os_start(0)
+#endif
 
 /** Obtain the current CPU frequency.
  * Give userspace applications access to the current CPU frequency.
@@ -78,6 +105,22 @@ __SYSCALL uint32_t getmicrotime(void);
  */
 
 __SYSCALL uint32_t shutdown(void);
+
+/** Function executed after kernel is shut down
+ * This callback is executed after kernel is shutdown by calling @ref shutdown
+ * system call. Kernel guarrantees that this following is true when this handler
+ * executes:
+ * - memory protection disabled
+ * - privileged mode execution
+ * - all interrupts disabled
+ *
+ * Integrator can provide their own implementation. If no implementation is
+ * provided, then platform code will provide default implementation which will
+ * try to reset the CPU.
+ *
+ * The custom implementation should not try to start up the kernel again.
+ */
+extern void cmrx_shutdown_handler(void);
 
 /** Calculate a distance of two timestamps
  * Small helper function to calculate the time between two timestamps.

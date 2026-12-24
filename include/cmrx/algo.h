@@ -3,6 +3,11 @@
 #include <stdint.h>
 /** @defgroup api_algo Algorithm templates
  * @ingroup api
+ *
+ * Templates for algorithms to work with some common data types.
+ *
+ * `#include <cmrx/algo.h>`
+ *
  * Templates for algorithms to work with some common data types. Algorithms
  * implemented here are "templates". They are provided as macros which adapt
  * to underlying types. This means these algorithms can run faster as they
@@ -167,6 +172,25 @@
     pos;\
 })
 
+/** Generate hash for input key.
+ * This is a function which generaters 32-bit hash value for integer input.
+ * It is based on hash prospector search for optimal fast hashing function.
+ *
+ * Currently there are two implementations of this function provided. The
+ * default implementation is slower but provides better value distribution
+ * and should generate "better" hashes.
+ *
+ * If `CMRX_USE_FAST_HASH` configuration option is enabled, alternate faster
+ * version of this function is enabled. This version may generate values with
+ * less spread which may lead to larger jitter when accessing hash tables due
+ * to sorting out collisions and/or requiring larger hash tables.
+ *
+ * `CMRX_USE_FAST_MATH` is **off** by default.
+ * @param key 32-bit unsigned input value
+ * @returns 32-bit hash of input value
+ */
+inline uint32_t os_hash_key(uint32_t key);
+
 #ifndef CMRX_USE_FAST_HASH
 /* Prospector-generated hash function.
  * Source for constants: https://github.com/skeeto/hash-prospector/issues/19 */
@@ -291,6 +315,15 @@ inline uint32_t os_hash_key(uint32_t key)
     }\
     first;\
 })
+
+/** Copy bitmap.
+ * Copies bitmap contents. Destination bitmap must be at least as large
+ * as the source bitmap. Bitmaps should not overlap.
+ *
+ * @param _TARGET destination bitmap
+ * @param _SOURCE source bitmap
+ * @param _SIZE bitmap size
+ */
 #define BITMAP_COPY(_TARGET, _SOURCE, _SIZE) \
     for (unsigned q = 0; q < _SIZE; ++q) _TARGET[q] = _SOURCE[q];
 

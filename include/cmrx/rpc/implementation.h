@@ -1,8 +1,9 @@
 #include "internal/implementation.h"
 
-/** @addtogroup api_rpc
+/** @defgroup api_rpc
+ * @ingroup api
  *
- * @brief API to create remote procedure call services and to call them.
+ * API to create remote procedure call services and to call them.
  *
  * @section api_rpc_overview RPC mechanism overview 
  * 
@@ -84,29 +85,39 @@
  * certain service. It enables use of the `this` term to 
  * refer to the service instance current during the method 
  * call.
+ * @note This macro is deprecated. Use @ref IMPLEMENTATION_OF instead as it provides extended
+ * compile-time type checking.
  * @param service name of type which describes the service whose methods are being implemented
  */
 
 #define IMPLEMENTATION(service) CMRX_IMPLEMENTATION_HELPER(service, CMRX__INTERFACE__COUNTER)
 
 /** Extended version of IMPLEMENTATION macro.
- * Use of this macro starts implementation of methods for 
+ * Use this macro to start implementation of methods for
  * certain service. It enables use of the `this` term to 
  * refer to the service instance current during the method 
- * call. Another function of this macro is that it generates 
- * a static assert to check, if the type of interface 
- * implemented by the service matches the one, which is expected
- * here
+ * call.
+ *
+ * This macro will cause compilation error if type specified in `interface`
+ * argument does not match the type of `vtable` member of `service` type.
+ *
+ * Such check provides extended type safety of interfaces as typo in interface
+ * name or inadvertent API change won't cause blind type casts to wrong types.
  * @param service type of structure, which holds instances of service
  * @param interface type describing virtual method table of the implemented interface
  */
 #define IMPLEMENTATION_OF(service, interface) CMRX_IMPLEMENTATION_HELPER(service, CMRX__INTERFACE__COUNTER);\
 _Static_assert(CMRX_CHECK_INTERFACE_MATCH(service, interface), CMRX_IMPLEMENTATION_TYPE_HELPER(service, interface))
 
-/** Mark function argument as reference to current service instance.
+/** Function argument referencing current service instance.
  * Syntactic sugar to make argument type-compatible with interface declaration.
- * This allows to work with any specific type of service inside its implementation
- * and use of such specialized implementations to initialize generic interface.
+ * Always use it as first argument of RPC interface function prototypes.
+ *
+ * It aids with implementation of clever type erasure and compile-time type-checking
+ * of interfaces. Whenever RPC interface is declared, `INSTANCE` will perform type
+ * erasure so compilers won't emit type mismatch warnings. During RPC interface
+ * implementation, `INSTANCE` together with `IMPLEMENTATION_OF` will transparently
+ * behave as specific type declaration.
  * @note As a matter of fact, the only allowed argument of this macro is `this`
  * 
  * @note Due to the API of RPC calls, you *HAVE* to use this macro on 1st argument

@@ -7,6 +7,10 @@
  *
  * @ingroup api
  *
+ * Routines to manipulate state of IRQ lines
+ *
+ * `#include <cmrx/sys/irq.h>`
+ *
  * CMRX offers a tiny set of hardware-oriented services that allow
  * manipulating the status of interrupt request lines. This is provided
  * in order to give drivers access to IRQ configuration from userspace,

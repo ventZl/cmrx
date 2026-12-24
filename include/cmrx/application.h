@@ -15,13 +15,16 @@ __OS_THREAD_CREATE(application, entrypoint, data, priority, core, __COUNTER__)
 
 /** @defgroup api_init Static initialization
  * @ingroup api
+ *
+ * Helpers for static initialization of objects
+ *
+ * `#include <cmrx/application.h>`
+ *
  * Mechanisms provided for application designer to statically initialize objects.
  * These mechanisms are provided, so that various structures are generated into
  * application image. These replace need to call os routines manually. Currently
  * it is possible to statically initialize processes and threads.
  *
- */
-/** @ingroup api_init
  * @{
  */
 

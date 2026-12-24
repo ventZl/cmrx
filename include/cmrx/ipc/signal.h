@@ -8,6 +8,8 @@
  * @ingroup api
  * API for sending signals and handling incoming signals.
  *
+ * `#include <cmrx/ipc/signal.h>`
+ *
  * @warning Not intended for new applications.
  *
  * @note This mechanism is deprecated for delivery of user-generated custom signals.
