@@ -109,7 +109,7 @@ __attribute__((noreturn)) void os_reset_cpu()
 }
 
 
-/** Default CMRX shutdown handler for ARM CPUs
+/* Default CMRX shutdown handler for ARM CPUs
  * This is default action after for when the CMRX kernel is shutdown.
  * It will reset the CPU. If you want to perform different action, then
  * provide your function called `cmrx_shutdown_handler. It will override

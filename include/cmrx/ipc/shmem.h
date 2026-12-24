@@ -4,6 +4,8 @@
  * @ingroup api
  * API to declare memory as shared between two processes.
  *
+ * `#include <cmrx/ipc/shmem.h>`
+ *
  * CMRX does not allow for unconditional sharing of memory between two processes. 
  * Memory can be shared only between two processes during the remote procedure call.
  * Even at this time, the process which serves the RPC does not have full access to 

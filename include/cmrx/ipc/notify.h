@@ -8,6 +8,8 @@
  * @ingroup api
  * API for synchronization on shared objects.
  *
+ * `#include <cmrx/ipc/notify.h>`
+ *
  * Notifications are a simple mechanism allowing threads to wait for notifications
  * done by other threads. Notifications are matched to waiting threads based on the
  * address of the object. More than one thread can be waiting for any object.
@@ -49,7 +51,9 @@ __SYSCALL int notify_object2(const void * object, uint32_t flags);
  *
  * Calling this syscall will block the thread until any other thread
  * notifies the same object and no other higher-priority thread
- * is waiting for the same object.
+ * is waiting for notification on the same object. If notification
+ * was recorded for this object previously, it is consumed instead
+ * of blocking the thread.
  *
  * Optionally the thread can provide a timeout value. If there is no
  * notification on object for given period of time, then waiting is

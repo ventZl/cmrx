@@ -1,15 +1,17 @@
-/** @defgroup util Utilities
+/** @defgroup api_util Utilities
+ * @ingroup api
  *
  * This is set of small and generally "one can live without" utilities, which may make
  * one's life easier.
+ *
+ * `#include <cmrx/util.h>`
+ *
+ * @{
  */
 #pragma once
 
 #include <stddef.h>
 
-/** @ingroup util
- * @{
- */
 
 /** Returns integer lowest aproximation of log_2 for given value.
  *

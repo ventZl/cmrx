@@ -1,7 +1,17 @@
 /** @defgroup api_rpc Remote Procedure Calls
  * @ingroup api
- * API to perform calls that execute in foreign process.
- * 
+ * API to create remote procedure call services and to call them.
+ *
+ * `#include <cmrx/ipc/rpc.h>` when executing RPC calls
+ *
+ * `#include <cmrx/rpc/interface.h>` when declaring RPC interfaces
+ *
+ * `#include <cmrx/rpc/implementation.h>` when implementing RPC interfaces
+ *
+ * Remote Procedure Calls are main mechanism to perform IPC (inter-process calls) in CMRX.
+ *
+ * RPC servers provide implementation of some (possibly generic) RPC interface which
+ * clients call.
  */
 #pragma once
 
@@ -103,13 +113,49 @@
  */
 
 /** Perform typecast of the service if and only if both services implement the same interface.
- * This macro performs conditional typecasting of service type to another service type. Type cast
- * will only be performed if both services implement the same interface type (which means that both
- * services contain vtable member and both these vtable members are of the same type). If service
- * types don't match the typecast won't be made, most probably leading to a compilation warning that
- * pointer types don't match.
+ *
+ * This is a helper macro to perform type-safe typecasting of services to another compatible service type.
+ * The most common usage of this macro is during implementation of dependency injection. Objects which
+ * are injected with dependencies only care about interface and not about specific details but they will
+ * be injected with specific object type.
+ *
+ * Injected object may perform type-safe type erasure by declaring semi-opaque type, like:
+ * ~~~
+ * struct DigestedInterfaceVtable; // forward declaration of consumed interface
+ *
+ * struct InjectedService {
+ *     const struct DigestedInterfaceVtable * vtable;
+ * };
+ * ~~~
+ *
+ * Whenever pointer to dependency needs to be used, `InjectedService` type will be used instead. To ensure
+ * that injected dependency interface will match expected interface `interface_cast` can be used:
+ *
+ * ~~~
+ * // provides dependency_inst variable
+ * #include <dependency/interface.>
+ * // Forward declaration of vtable for this service
+ * extern struct MyVtable service_vtable;
+ *
+ * // Declaration of service instance structure
+ * typedef struct {
+ *     const struct MyVtable * vtable;
+ *     struct InjectedService * dependency;
+ * } MyService_t;
+ *
+ * // Instantiaton of service
+ * MyService_t service_inst {
+ *     .vtable = &service_vtable,
+ *     .dependency = interface_cast(struct InjectedService, &dependency_inst)
+ * };
+ * ~~~
+ *
+ * interface_cast will only be perform type cast if interface type `services` implements matches the interface
+ * implemented by `type`. Otherwise typecast won't be performed, most probably leading to type mismatch
+ * warnings or errors. In above example, interface_cast will perform cast only if `vtable` of `dependency_inst`
+ * has the same type as `vtable` in `MyService_t` type.
  * @param type resulting service type
- * @param service pointer to service
+ * @param service pointer to incoming service
  */
 #define interface_cast(type, service) _Generic(((service)->vtable), typeof((*((type*) 0))->vtable) : (type) service, default: service)
 
@@ -123,6 +169,13 @@
  * Virtual method table is then queried for presence of method name used to perform the call.
  * If such method exists, then arguments used to perform the call are checked against
  * method prototype.
+ * This call will perform compile-time type checking of amount and types of arguments to
+ * RPC call to the same extent standard function calls get. If there is fewer or more arguments
+ * than there should be, build will fail. If types of arguments to RPC call are not compatible
+ * build will also fail. If method specified by `method_name` doesn't exist in interface
+ * implemented by `service_instance`, build will fail.
+ * At runtime, it will be checked if `service_instance` passed is eligible for being called
+ * as service.
  * @param service_instance address of service instance, which is being called
  * @param method_name name of method within service, which has to be called
  * @returns whatever value service returned
@@ -132,7 +185,9 @@
 #else
 #define rpc_call(service_instance, method_name, ...) CMRX_RPC_CALL(service_instance, method_name __VA_OPT__(,) __VA_ARGS__)
 #endif
-/** Internal implementation of remote procedure call in userspace.
+/** @} */
+
+/* Internal implementation of remote procedure call in userspace.
  *
  * This function is actually called when user calles @ref rpc_call(). The only difference is,
  * that this signature takes method number instead it's name. Macro rpc_call will figure this
@@ -151,11 +206,10 @@
  */
 __SYSCALL int _rpc_call(unsigned long arg0, unsigned long arg1, unsigned long arg2, unsigned long arg3, void * service, unsigned method, unsigned canary);
 
-/** The way how RPC returns. Used automatically.
+/* The way how RPC returns. Used automatically.
  *
- * Kernel uses this to return from RPC. It is hooked into RPC call chain automatically, no need
- * to call it manually from RPC method. It is sufficient to return from RPC to call this.
+ * Kernel uses this to return from RPC. It is injected on call stack during RPC call chain automatically, no need
+ * to call it manually from RPC method. It is sufficient to normally return from RPC to call this.
  */
 __SYSCALL void rpc_return(void);
 
-/** @} */

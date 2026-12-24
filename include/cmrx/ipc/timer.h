@@ -2,6 +2,8 @@
  * @ingroup api
  * API to interrupt, or periodically schedule execution of a thread.
  *
+ * `#include <cmrx/ipc/timer.h>`
+ *
  * Kernel API provides two kinds of interruptions: one-time and periodic. one-time
  * interruption is always synchronous - the thread won't be given control until delay
  * elapses. Kernel is free to schedule any other thread in this time if delay is long
