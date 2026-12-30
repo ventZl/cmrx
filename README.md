@@ -73,15 +73,17 @@ in the root directory of this repository. HTML documentation will be generated i
 
 # Using CMRX
 
-CMRX is an operating system designed to be used with vendor-provided SDKs. CMRX does not provide explicit support for any board or target. Rather it provides a way how to hook itself up to a vendor SDK. This way the use of the CMRX is not limited by the list of supported hardware. All hardware providing CMSIS headers in its SDK is supported out of box (virtually all current SDKs do provide CMSIS headers).
+CMRX is an operating system designed to be used with vendor-provided SDKs. CMRX does not provide explicit support for any board or target. Instead it provides a way how to hook itself up to a vendor SDK. This way the use of the CMRX is not limited by the list of supported hardware. All hardware providing CMSIS headers in its SDK is supported out of box (virtually all current SDKs do provide CMSIS headers).
 
-With security in mind, CMRX employs memory isolation as a non-negotiable feature. The aim is at making this feature usable without the need of extensive learning how it works. To make this happen CMRX retrofits the concept of process into RTOS world.
+Integration of CMRX into CMake-based project which already contains HAL is matter of three lines:
 
-All the user code has to be organized into processes. While this may sound complicated in fact it is quite easy: just put your code into libraries. One library = one process. Threads defined inside process can access all the data residing in the same process. No other data can be accessed by the code inside process.
+~~~cmake
+set(CMRX_DEVICE your_chip_name)
+include(cmrx/cmake/CMRX.cmake)
+add_subdirectory(cmrx)
+~~~
 
-To break out of the container created by the process the remote procedure calling service is provided by the kernel. This allows connecting code living in various processes without compromising the memory protection mechanism and without the developer having to understand how memory isolation works.
-
-CMRX is using features of the CMake build system. This allows certain actions to be taken fully automatically guaranteeing that the state of the build is fully consistent.
+These lines will enable support for your chip and configure CMRX to hook itself up to HAL present in your project. Replace `your_chip_name` with identifier your HAL uses to recognize your specific microcontroller. Once integration is done, you can use command `add_firmware` instead of `add_executable` to create CMRX-powered firmware. Isolated applications can be created using command `add_application` and finally, command `target_add_applications` adds isolated applications into firmware.
 
 # Testing and Code Quality
 
