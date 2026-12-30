@@ -48,7 +48,7 @@ var NAVTREE =
     ] ],
     [ "Getting started", "getting_started.html", [
       [ "HOWTO: Integrating CMRX into CubeMX project", "getting_started_cubemx.html", [
-        [ "Prerequisites", "getting_started_cubemx.html#autotoc_md70", null ],
+        [ "Prerequisites", "getting_started_cubemx.html#autotoc_md65", null ],
         [ "Creating project skeleton with CubeMX", "getting_started_cubemx.html#autotoc_md71", null ],
         [ "Basic CubeMX project settings", "getting_started_cubemx.html#autotoc_md72", null ],
         [ "Configuring the core", "getting_started_cubemx.html#autotoc_md73", null ],

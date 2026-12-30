@@ -16,7 +16,7 @@ var searchData=
   ['device_13',['device',['../structEmuDummyPeripheral__t.html#a90ad79b58b95e238446c2683086be8fc',1,'EmuDummyPeripheral_t::device'],['../findcmsis.html#autotoc_md27',1,'DEVICE']]],
   ['device_5finclude_5ffilename_14',['DEVICE_INCLUDE_FILENAME',['../findcmsis.html#autotoc_md29',1,'']]],
   ['diff_5fmicrotime_15',['diff_microtime',['../group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944',1,'diff_microtime(uint32_t older_timestamp, uint32_t newer_timestamp):&#160;std.c'],['../group__api__standard.html#ga821cccfa3f3ac511dd361a3544715944',1,'diff_microtime(uint32_t older_timestamp, uint32_t newer_timestamp):&#160;std.c']]],
-  ['directories_16',['Source and header directories',['../dev_env.html#autotoc_md67',1,'']]],
+  ['directories_16',['Source and header directories',['../dev_env.html#autotoc_md68',1,'']]],
   ['disclosure_20guidelines_17',['Responsible Disclosure Guidelines',['../md_SECURITY.html#autotoc_md45',1,'']]],
   ['dispatch_5fargs_18',['dispatch_args',['../structsyscall__dispatch__t.html#abe3fead5ca32c67373a3f2e5035d5ef7',1,'syscall_dispatch_t']]],
   ['dispatch_5ftarget_19',['dispatch_target',['../structsyscall__dispatch__t.html#ab5684536818cdbc428d1689b3195a52c',1,'syscall_dispatch_t']]],
