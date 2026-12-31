@@ -4,7 +4,7 @@
 #include <utils.h>
 #include <cmrx/ipc/signal.h>
 
-void signal_handler(uint32_t signo)
+void test_signal_handler(uint32_t signo)
 {
     (void) signo;
     TEST_SUCCESS();
@@ -12,7 +12,7 @@ void signal_handler(uint32_t signo)
 
 int thread_main(void *)
 {
-    signal(SIGALRM, signal_handler);
+    signal(SIGALRM, test_signal_handler);
     kill(get_tid(), SIGSTOP);
     TEST_FAIL();
     return 0;
