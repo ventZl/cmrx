@@ -37,7 +37,7 @@ var NAVTREEINDEX0 =
 "functions_vars.html":[10,2,1],
 "getting_started.html":[5],
 "getting_started_cubemx.html":[5,0],
-"getting_started_cubemx.html#autotoc_md65":[5,0,0],
+"getting_started_cubemx.html#autotoc_md64":[5,0,0],
 "getting_started_cubemx.html#autotoc_md71":[5,0,1],
 "getting_started_cubemx.html#autotoc_md72":[5,0,2],
 "getting_started_cubemx.html#autotoc_md73":[5,0,3],
